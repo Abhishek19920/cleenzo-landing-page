@@ -10,6 +10,10 @@ const HOME_VISIT_PATHS = new Set([
 ]);
 
 const PATH_PREFILL = {
+  "/dry-cleaning-ghaziabad": ["Dry Cleaning"],
+  "/dry-cleaners-raj-nagar-extension": ["Dry Cleaning"],
+  "/best-dry-cleaners-in-ghaziabad": ["Dry Cleaning"],
+  "/shoe-cleaning": ["Shoe Cleaning"],
   "/sofa-cleaning": ["Sofa Cleaning"],
   "/carpet-cleaning": ["Carpet Cleaning"],
   "/curtain-cleaning": ["Curtain Cleaning"],
@@ -22,11 +26,11 @@ export function isHomeVisitServicePath(pathname) {
 }
 
 export function SchedulePickupProvider({ children }) {
-  const [pickupOpen, setPickupOpen] = useState(false);
+  const [pickupOpen, setPickupOpen] = useState(null);
   const [homeVisit, setHomeVisit] = useState(null);
 
-  const openSchedulePickup = useCallback(() => {
-    setPickupOpen(true);
+  const openSchedulePickup = useCallback((opts = {}) => {
+    setPickupOpen({ initialServices: opts?.initialServices ?? [] });
   }, []);
 
   const openScheduleHomeVisit = useCallback((opts = {}) => {
@@ -42,7 +46,7 @@ export function SchedulePickupProvider({ children }) {
         openScheduleHomeVisit({ initialServices: PATH_PREFILL[key] || [] });
         return;
       }
-      openSchedulePickup();
+      openSchedulePickup({ initialServices: PATH_PREFILL[key] ?? [] });
     },
     [openScheduleHomeVisit, openSchedulePickup],
   );
@@ -52,7 +56,7 @@ export function SchedulePickupProvider({ children }) {
       openSchedulePickup,
       openScheduleHomeVisit,
       openForPath,
-      closeSchedulePickup: () => setPickupOpen(false),
+      closeSchedulePickup: () => setPickupOpen(null),
       closeScheduleHomeVisit: () => setHomeVisit(null),
     }),
     [openSchedulePickup, openScheduleHomeVisit, openForPath],
@@ -64,7 +68,8 @@ export function SchedulePickupProvider({ children }) {
       {pickupOpen ? (
         <SchedulePickupModal
           variant="pickup"
-          onClose={() => setPickupOpen(false)}
+          initialServices={pickupOpen.initialServices}
+          onClose={() => setPickupOpen(null)}
         />
       ) : null}
       {homeVisit ? (

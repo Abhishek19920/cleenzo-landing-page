@@ -7,6 +7,7 @@ import { canonicalPath } from "../seo/routes";
 const links = [
   { label: "Offers", href: "/#offers" },
   { label: "Pricing", href: "/#pricing" },
+  { label: "Track order", to: "/order" },
   { label: "Commercial B2B", to: "/commercial-laundry" },
   { label: "About", to: "/about" },
   { label: "Blog", to: "/blog" },

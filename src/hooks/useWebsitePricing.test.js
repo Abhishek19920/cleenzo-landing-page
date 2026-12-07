@@ -1,0 +1,73 @@
+import { act } from "react";
+import { createRoot } from "react-dom/client";
+import { useWebsitePricing } from "./useWebsitePricing";
+
+jest.mock("../api/apiBase", () => ({
+  getPublicApiBase: () => "https://example.test/api/v1",
+}));
+
+describe("useWebsitePricing", () => {
+  const originalFetch = global.fetch;
+  let container;
+  let root;
+
+  beforeEach(() => {
+    global.IS_REACT_ACT_ENVIRONMENT = true;
+    global.fetch = jest.fn();
+    jest.useFakeTimers();
+    container = document.createElement("div");
+    root = createRoot(container);
+  });
+
+  afterEach(() => {
+    act(() => root.unmount());
+    jest.useRealTimers();
+    global.fetch = originalFetch;
+    delete global.IS_REACT_ACT_ENVIRONMENT;
+  });
+
+  function Rate() {
+    const { pricing, loading } = useWebsitePricing();
+    if (loading) return "Loading";
+    return pricing ? pricing.kgServices[0].price : "Unavailable";
+  }
+
+  function responseAt(price) {
+    return {
+      ok: true,
+      json: async () => ({
+        data: {
+          serviceTabs: [],
+          sectionTabs: [],
+          kgServices: [{ name: "Wash & Fold", price }],
+          items: {},
+          addons: {},
+        },
+      }),
+    };
+  }
+
+  it("refreshes an open page after a catalog price changes", async () => {
+    fetch.mockResolvedValueOnce(responseAt(99)).mockResolvedValueOnce(responseAt(120));
+
+    await act(async () => root.render(<Rate />));
+    expect(container.textContent).toBe("99");
+    expect(fetch).toHaveBeenCalledWith(
+      "https://example.test/api/v1/public/website/pricing",
+      expect.objectContaining({ cache: "no-store" }),
+    );
+
+    await act(async () => jest.advanceTimersByTime(60_000));
+    expect(container.textContent).toBe("120");
+  });
+
+  it("shows published prices on failure and reloads prices when the page regains focus", async () => {
+    fetch.mockResolvedValueOnce({ ok: false }).mockResolvedValueOnce(responseAt(120));
+
+    await act(async () => root.render(<Rate />));
+    expect(container.textContent).toMatch(/^\d+$/);
+
+    await act(async () => window.dispatchEvent(new Event("focus")));
+    expect(container.textContent).toBe("120");
+  });
+});

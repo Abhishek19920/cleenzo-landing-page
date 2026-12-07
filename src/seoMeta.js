@@ -182,6 +182,15 @@ function buildServicePageMeta(page) {
 export function getMetaForPathname(pathname) {
   const pathKey = pathname.replace(/\/$/, "") || "/";
 
+  if (pathKey === "/order" || pathKey.startsWith("/order/") || pathKey.startsWith("/invoice/")) {
+    return {
+      ...SEO_NOT_FOUND,
+      title: pathKey.startsWith("/invoice/") ? "Your invoice | Cleenzo" : "Track your order | Cleenzo",
+      description: "View your Cleenzo order status and invoice.",
+      url: null,
+    };
+  }
+
   if (pathKey === SEO.path || pathKey === "/") {
     return {
       ...SEO,

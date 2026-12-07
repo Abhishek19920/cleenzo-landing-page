@@ -42,6 +42,7 @@ export default function OrderTrackingPage() {
   const tokenLink = isPublicAccessToken(accessToken);
   const legacyOrderNumber = isPublicOrderNumber(accessToken);
 
+  const [enteredOrder, setEnteredOrder] = useState("");
   const [phone, setPhone] = useState("");
   const [loading, setLoading] = useState(tokenLink);
   const [error, setError] = useState("");
@@ -73,8 +74,9 @@ export default function OrderTrackingPage() {
     e.preventDefault();
     setError("");
     setOrder(null);
-    if (!accessToken) {
-      setError("Order link is missing.");
+    const lookupId = accessToken || enteredOrder.trim().toUpperCase();
+    if (!accessToken && !/^CLZ-[A-Z0-9]+(?:-[A-Z0-9]+)+$/.test(lookupId)) {
+      setError("Enter the Cleenzo order number from your receipt or WhatsApp message.");
       return;
     }
     if (!phone.trim()) {
@@ -83,7 +85,7 @@ export default function OrderTrackingPage() {
     }
     setLoading(true);
     try {
-      const data = await fetchPublicOrder(accessToken, phone);
+      const data = await fetchPublicOrder(lookupId, phone);
       setOrder(data);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not load order");
@@ -92,7 +94,7 @@ export default function OrderTrackingPage() {
     }
   }
 
-  const pageTitle = invoiceMode ? "Your invoice" : "Order & invoice";
+  const pageTitle = !accessToken ? "Track your order" : invoiceMode ? "Your invoice" : "Order & invoice";
   const invoiceUrl = tokenLink ? publicInvoicePdfUrl(accessToken) : order?.invoiceDownloadUrl;
 
   return (
@@ -103,10 +105,10 @@ export default function OrderTrackingPage() {
       <h1 className="mt-2 font-display text-3xl text-cleenzo-deep">{pageTitle}</h1>
 
       {loading ? (
-        <p className="mt-8 text-sm text-gray-600">Loading your order…</p>
+        <p role="status" className="mt-8 text-sm text-gray-600">Loading your order…</p>
       ) : null}
 
-      {!loading && !order && !tokenLink ? (
+      {!order && !tokenLink ? (
         <form onSubmit={onSubmit} className="mt-8 space-y-4 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
           <p className="text-sm text-gray-600">
             {legacyOrderNumber ? (
@@ -115,19 +117,38 @@ export default function OrderTrackingPage() {
                 <span className="font-semibold text-cleenzo-deep">{accessToken}</span>
               </>
             ) : (
-              "Confirm the mobile number on this order to view details."
+              "Use the order number from your receipt or WhatsApp message."
             )}
           </p>
           <p className="text-sm text-gray-600">
             For your privacy, confirm the mobile number on this order to view
             details and invoice summary.
           </p>
+          {!accessToken && (
+            <div>
+              <label className="block text-sm font-medium text-gray-700" htmlFor="tracking-order">
+                Order number
+              </label>
+              <input
+                id="tracking-order"
+                required
+                autoCapitalize="characters"
+                autoComplete="off"
+                spellCheck={false}
+                placeholder="CLZ-YYYYMMDD-0001"
+                className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-base focus:border-cleenzo-blue focus:outline-none focus:ring-1 focus:ring-cleenzo-blue"
+                value={enteredOrder}
+                onChange={(event) => setEnteredOrder(event.target.value)}
+              />
+            </div>
+          )}
           <div>
             <label className="block text-sm font-medium text-gray-700" htmlFor="phone">
               Mobile number
             </label>
             <input
               id="phone"
+              required
               type="tel"
               inputMode="numeric"
               autoComplete="tel"

@@ -28,12 +28,6 @@ export const COMMERCIAL_LAUNDRY_URL = "/commercial-laundry";
 export const APP_LINKS = {
   /** Direct install file hosted on cleenzo.co.in */
   android: "/downloads/cleenzo-user.apk",
-  /**
-   * Same Android APK for direct download. iPhone cannot install APK files;
-   * the button still offers the file for households that share an Android phone.
-   * App Store listing can replace this when published.
-   */
-  ios: "/downloads/cleenzo-user.apk",
   playStore: "https://play.google.com/store/apps/details?id=in.cleenzo.user",
 };
 
@@ -44,7 +38,7 @@ export const APP_COMING_SOON = {
   title: "Download the Cleenzo app",
   subtitle: "Android APK · direct install",
   message:
-    "Download the Cleenzo Android APK from this site and install it on your phone. iPhone App Store listing is coming soon — iPhones cannot install APK files.",
+    "Download the Cleenzo Android app, or book a pickup directly on the website.",
   whatsappMessage:
     "Hi Cleenzo! Please share the latest app download link for Android and iPhone.",
 };

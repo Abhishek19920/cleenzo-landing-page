@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { PHONE_DISPLAY, PHONE_TEL } from "../constants";
 import { openWhatsAppBooking } from "../whatsapp";
 
@@ -28,25 +28,33 @@ function ManualStoreBookingPopup({
   sent,
   sendError,
 }) {
+  const dialogRef = useRef(null);
+
   useEffect(() => {
-    const onKeyDown = (event) => {
-      if (event.key === "Escape") onClose();
+    const dialog = dialogRef.current;
+    const trigger = document.activeElement;
+    dialog.showModal();
+    return () => {
+      dialog.close();
+      if (trigger?.isConnected) trigger.focus();
     };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [onClose]);
+  }, []);
 
   return (
-    <div
-      className="fixed inset-0 z-[420] flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm"
-      role="dialog"
-      aria-modal="true"
+    <dialog
+      ref={dialogRef}
+      className="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-3xl border-0 bg-white p-0 backdrop:bg-black/65"
       aria-labelledby="manual-booking-title"
-      onClick={onClose}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
     >
       <div
-        className="relative w-full max-w-md overflow-hidden rounded-3xl bg-white shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
+        className="relative w-full overflow-hidden rounded-3xl bg-white"
       >
         <button
           type="button"
@@ -114,7 +122,7 @@ function ManualStoreBookingPopup({
           <button
             type="button"
             onClick={() => openWhatsAppBooking(buildManualBookingWhatsApp(form))}
-            className="w-full rounded-xl bg-[#25D366] py-3.5 font-bold text-white hover:bg-[#1fb855]"
+            className="w-full rounded-xl bg-[#127044] py-3.5 font-bold text-white hover:bg-[#0D5936]"
           >
             WhatsApp the store
           </button>
@@ -126,7 +134,7 @@ function ManualStoreBookingPopup({
           </p>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }
 

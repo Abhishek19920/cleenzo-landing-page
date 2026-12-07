@@ -30,7 +30,7 @@ export const SERVICE_PAGES = {
     path: "/laundry-service-ghaziabad",
     h1: "Laundry Service in Ghaziabad",
     badge: `${FESTIVE_FIRST3_PERCENT_OFF}% OFF + ${FESTIVE_FIRST3_CREDIT_PERCENT}% credit · first ${FESTIVE_FIRST3_MAX_ORDERS}`,
-    subtitle: `Get ${WELCOME_FIRST3_PHRASE}. Enjoy Cleenzo's Free Pickup, 24-Hour Dry Cleaning and Doorstep Delivery. Wash & fold from ₹99/kg in Raj Nagar Extension.`,
+    subtitle: `Get ${WELCOME_FIRST3_PHRASE}. Enjoy Cleenzo's Free Pickup, 24-Hour Dry Cleaning and Doorstep Delivery.`,
     heroPills: [
       { icon: "🛵", label: "Free Pickup" },
       { icon: "⚡", label: "24-Hour Dry Cleaning" },
@@ -38,7 +38,7 @@ export const SERVICE_PAGES = {
     ],
     seo: {
       title: `Laundry Service in Ghaziabad | ${FESTIVE_FIRST3_PERCENT_OFF}% OFF + ${FESTIVE_FIRST3_CREDIT_PERCENT}% Credit | Cleenzo`,
-      description: `${WELCOME_FIRST3_PHRASE}. Professional laundry in Ghaziabad with Free Pickup, 24-Hour Dry Cleaning and Doorstep Delivery. Wash & fold from ₹99/kg.`,
+      description: `${WELCOME_FIRST3_PHRASE}. Professional laundry in Ghaziabad with Free Pickup, 24-Hour Dry Cleaning and Doorstep Delivery.`,
       keywords:
         "laundry service near me, best laundry service, raj nagar extension laundry, free pickup laundry, laundry service ghaziabad, wash and fold raj nagar, cleenzo laundry",
     },
@@ -119,7 +119,7 @@ export const SERVICE_PAGES = {
       {
         question: "What is the price of laundry service near me per kg?",
         answer:
-          "Wash & fold from ₹99/kg, wash & iron from ₹139/kg, premium laundry from ₹249/kg. Full rates are on our pricing page.",
+          "See the current per-kg rates for wash & fold, wash & iron and premium laundry on our pricing page.",
       },
       {
         question: "How fast is laundry delivery?",
@@ -493,6 +493,7 @@ export const SERVICE_PAGES = {
     showPricing: false,
     rates: {
       title: "Sofa cleaning rates",
+      serviceId: "sofa-cleaning",
       note: "Seats and cushions are priced separately. A center table is charged per table.",
       rows: [
         { sku: "SOF-001", name: "Sofa Seat Cleaning", size: "One seat", unit: "Per seat", price: 270 },
@@ -603,7 +604,8 @@ export const SERVICE_PAGES = {
     showPricing: false,
     rates: {
       title: "Carpet cleaning rates",
-      note: "Small through oversized carpets are priced per piece. Custom size, above 250 sq. ft., is ₹8 per square foot.",
+      serviceId: "carpet-cleaning",
+      note: "Small through oversized carpets are priced per piece. Custom size, above 250 sq. ft., is priced per square foot.",
       rows: [
         { sku: "CAR-001", name: "Small", size: "15–30 sq. ft.", unit: "Per piece", price: 399 },
         { sku: "CAR-002", name: "Medium", size: "31–60 sq. ft.", unit: "Per piece", price: 549 },

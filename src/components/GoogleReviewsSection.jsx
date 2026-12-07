@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   GOOGLE_BUSINESS_NAME,
-  GOOGLE_RATING,
   GOOGLE_REVIEWS_SHARE_URL,
   GOOGLE_REVIEWS_URL,
   getReviewSliderItems,
@@ -129,7 +128,7 @@ function GoogleReviewsSection({ compact = false }) {
       <div className="relative max-w-6xl mx-auto px-4 md:px-8">
         <div className="text-center max-w-3xl mx-auto mb-5 md:mb-6">
           <p className="text-cleenzo-sky font-bold text-xs uppercase tracking-[0.24em] mb-2">
-            Google reviews
+            Selected Google reviews
           </p>
           <h2
             id="google-reviews-heading"
@@ -137,11 +136,6 @@ function GoogleReviewsSection({ compact = false }) {
           >
             Happy customers in Raj Nagar Extension
           </h2>
-          <div className="mt-3 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-sm text-white/90">
-            <StarRow rating={5} size="md" />
-            <span className="font-bold text-white">{GOOGLE_RATING.label}</span>
-            <span className="text-white/70">· {GOOGLE_RATING.count} reviews</span>
-          </div>
         </div>
 
         <div
@@ -210,7 +204,7 @@ function GoogleReviewsSection({ compact = false }) {
             className="inline-flex items-center justify-center gap-2 bg-white text-cleenzo font-bold px-5 py-2.5 rounded-full hover:bg-cleenzo-pale transition text-sm"
           >
             <GoogleGlyph />
-            Read on Google Maps
+            Read all reviews on Google Maps
           </a>
           <a
             href={GOOGLE_REVIEWS_SHARE_URL}

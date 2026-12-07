@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import AlphabetFilter from "../components/pricing/AlphabetFilter";
-import { PRICING_SECTION } from "../constants";
+import { PHONE_TEL, PRICING_SECTION } from "../constants";
 import {
   PRICING_DEEP_LINK_IDS,
   resolvePricingDeepLink,
@@ -13,6 +13,7 @@ import {
   hasSearchQuery,
   matchesPricingSearch,
 } from "../utils/pricingSearch";
+import { useSchedulePickup } from "../context/SchedulePickupContext";
 import { useWebsitePricing } from "../hooks/useWebsitePricing";
 
 /** Sticky navbar clearance for hash targets (fixed header). */
@@ -25,28 +26,39 @@ function formatInr(amount) {
 const INITIAL_VISIBLE = 12;
 const SHOW_MORE_STEP = 12;
 
-function KgServiceCards({ pricing }) {
+const PICKUP_SERVICE = {
+  "dry-clean": ["Dry Cleaning"],
+  "steam-iron": ["Steam Iron"],
+};
+
+function priceRows(items) {
+  const rows = new Map();
+  for (const item of items) {
+    const key = [item.name.trim().toLowerCase(), item.size, item.unit].join("|");
+    const row = rows.get(key);
+    if (row) {
+      row.price = Math.min(row.price, item.price);
+      row.maxPrice = Math.max(row.maxPrice, item.price);
+    } else {
+      rows.set(key, { ...item, maxPrice: item.price });
+    }
+  }
+  return [...rows.values()];
+}
+
+function listedPrice({ price, maxPrice }) {
+  return maxPrice > price ? `${formatInr(price)}–${formatInr(maxPrice)}` : formatInr(price);
+}
+
+function PriceItemName({ item }) {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
-      {pricing.kgServices.map((service) => (
-        <article
-          key={service.name}
-          className="rounded-2xl border-2 border-cleenzo bg-cleenzo-pale/50 p-5 sm:p-6 text-center hover:shadow-lg transition"
-        >
-          <p className="text-xs font-bold uppercase tracking-widest text-cleenzo mb-2">
-            {service.subGroup}
-          </p>
-          <h3 className="font-black text-slate-900 text-base sm:text-lg leading-tight min-h-[2.5rem]">
-            {service.name}
-          </h3>
-          <p className="text-4xl sm:text-5xl font-black text-cleenzo mt-3 leading-none">
-            {formatInr(service.price)}
-            <span className="text-base font-bold text-slate-500">/kg</span>
-          </p>
-          <p className="text-xs text-slate-500 font-semibold mt-2">{service.turnaround}</p>
-        </article>
-      ))}
-    </div>
+    <>
+      {item.name}
+      {item.size && <span className="block text-xs font-normal text-slate-600">{item.size}</span>}
+      {item.maxPrice > item.price && (
+        <span className="block text-xs font-normal text-slate-600">Confirm the rate when booking</span>
+      )}
+    </>
   );
 }
 
@@ -126,7 +138,7 @@ function PriceTable({ items, unitLabel, emptyMessage }) {
   if (!items?.length) {
     return (
       <p className="text-slate-500 text-sm py-8 text-center">
-        {emptyMessage ?? "No items listed for this category yet."}
+        {emptyMessage ?? <>Prices are available on request. <a className="font-semibold text-cleenzo underline" href={`tel:${PHONE_TEL}`}>Call for a quote</a>.</>}
       </p>
     );
   }
@@ -140,12 +152,12 @@ function PriceTable({ items, unitLabel, emptyMessage }) {
             className="flex items-start justify-between gap-3 rounded-xl border border-cleenzo-sky-light bg-white px-4 py-3.5 shadow-sm"
           >
             <span className="text-sm font-semibold text-slate-800 leading-snug min-w-0">
-              {item.name}
+              <PriceItemName item={item} />
             </span>
             <span className="text-sm font-black text-cleenzo shrink-0 text-right">
-              {formatInr(item.price)}
+              {listedPrice(item)}
               <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide">
-                {unitLabel}
+                {item.unit ?? unitLabel}
               </span>
             </span>
           </li>
@@ -161,7 +173,7 @@ function PriceTable({ items, unitLabel, emptyMessage }) {
                   Item
                 </th>
                 <th className="px-4 sm:px-6 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wide text-right w-32 sm:w-40">
-                  Price {unitLabel}
+                  Price
                 </th>
               </tr>
             </thead>
@@ -172,10 +184,11 @@ function PriceTable({ items, unitLabel, emptyMessage }) {
                   className={index % 2 === 0 ? "bg-white" : "bg-cleenzo-pale/30"}
                 >
                   <td className="px-4 sm:px-6 py-3 text-sm sm:text-base font-semibold text-slate-800">
-                    {item.name}
+                    <PriceItemName item={item} />
                   </td>
                   <td className="px-4 sm:px-6 py-3 text-sm sm:text-base font-black text-cleenzo text-right whitespace-nowrap">
-                    {formatInr(item.price)}
+                    {listedPrice(item)}
+                    <span className="block text-xs font-semibold text-slate-600">{item.unit ?? unitLabel}</span>
                   </td>
                 </tr>
               ))}
@@ -276,10 +289,12 @@ function ShowMoreBar({ visibleCount, totalCount, onShowMore, onShowAll }) {
 
 function PricingSection() {
   const { pricing, loading } = useWebsitePricing();
+  const { openForPath, openSchedulePickup } = useSchedulePickup();
   const [activeService, setActiveService] = useState("dry-clean");
   const [selectedCategory, setSelectedCategory] = useState(ALL_CATEGORY_ID);
   const [searchQuery, setSearchQuery] = useState("");
   const [activeLetter, setActiveLetter] = useState(null);
+  const [showFilters, setShowFilters] = useState(false);
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE);
   /** Category requested by hash — wins over “first section” reset on service change. */
   const pendingCategoryFromHashRef = useRef(null);
@@ -298,19 +313,19 @@ function PricingSection() {
     if (activeService === "kg-wash") return [];
     const sections = pricing.items[activeService] ?? {};
     if (selectedCategory === ALL_CATEGORY_ID) {
-      return Object.entries(sections).flatMap(([sectionId, rows]) =>
+      return priceRows(Object.entries(sections).flatMap(([sectionId, rows]) =>
         rows.map((item) => ({
           ...item,
           sectionId,
           sectionLabel: sectionTabById[sectionId]?.label ?? sectionId,
         })),
-      );
+      ));
     }
-    return (sections[selectedCategory] ?? []).map((item) => ({
+    return priceRows((sections[selectedCategory] ?? []).map((item) => ({
       ...item,
       sectionId: selectedCategory,
       sectionLabel: sectionTabById[selectedCategory]?.label ?? selectedCategory,
-    }));
+    })));
   }, [activeService, selectedCategory, sectionTabById, pricing.items]);
 
   const isSearching = hasSearchQuery(searchQuery);
@@ -343,7 +358,11 @@ function PricingSection() {
     return pricing.addons[activeService] ?? [];
   }, [activeService, pricing.addons]);
 
-  const unitLabel = serviceMeta?.unit === "kg" ? "per kg" : "per pc";
+  const homeVisitPath = ["carpet-cleaning", "sofa-cleaning"].includes(activeService)
+    ? `/${activeService}`
+    : null;
+  const unitLabel = `per ${serviceMeta?.unit ?? "pc"}`;
+  const bookingServices = PICKUP_SERVICE[activeService];
 
   useEffect(() => {
     setSearchQuery("");
@@ -406,7 +425,7 @@ function PricingSection() {
       scrollToPricingDeepLinkId(link.scrollId, { behavior: "auto" });
     }, 50);
     return () => window.clearTimeout(timer);
-  }, [loading, activeService, selectedCategory, pricing]);
+  }, [loading, activeService, selectedCategory]);
 
   const handleSelectCategory = (sectionId) => {
     setSelectedCategory(sectionId);
@@ -451,53 +470,39 @@ function PricingSection() {
       id="pricing"
       className={`bg-cleenzo-pale-bg border-t border-cleenzo-sky-light ${PRICING_SCROLL_MARGIN_CLASS}`}
     >
-      <div className="max-w-7xl mx-auto px-4 md:px-8 py-16 md:py-20">
-        {loading ? (
-          <p className="text-center text-sm text-slate-500 mb-6">Loading latest prices…</p>
-        ) : null}
-        <div className="text-center mb-10 md:mb-12 max-w-3xl mx-auto">
-          <p className="text-cleenzo font-bold text-xs sm:text-sm uppercase tracking-[0.2em] mb-4">
-            {PRICING_SECTION.badge}
-          </p>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black leading-[1.12] tracking-tight text-cleenzo-deep">
-            {PRICING_SECTION.headline}
-            <span className="block text-cleenzo mt-1">{PRICING_SECTION.headlineAccent}</span>
-          </h2>
-          <p className="text-slate-600 mt-4 text-sm sm:text-base leading-relaxed">
-            {PRICING_SECTION.subtext}
-          </p>
-          <div className="mt-6 inline-block bg-cleenzo-deep text-white text-xs sm:text-sm font-bold px-4 sm:px-6 py-3 rounded-lg tracking-wide">
-            {pricing.promoStrip}
-          </div>
-          <p className="text-cleenzo-dark/70 text-xs font-semibold mt-3 uppercase tracking-wide">
-            Prices for {pricing.city} &amp; nearby areas
-          </p>
-        </div>
-
-        <KgServiceCards pricing={pricing} />
-
-        {/*
-          Always-mounted static anchors for shareable hashes.
-          IDs are fixed strings (mens / womens / household / toy-cleaning).
-        */}
+      <div className="max-w-7xl mx-auto px-4 md:px-8 py-10 md:py-16">
         <div className="relative" aria-hidden="true">
           {PRICING_DEEP_LINK_IDS.filter((id) => id !== "pricing").map((id) => (
             <div key={id} id={id} className={`block h-0 ${PRICING_SCROLL_MARGIN_CLASS}`} />
           ))}
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,240px)_1fr] gap-6 lg:gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,240px)_1fr] gap-3 lg:gap-8 items-start">
           <aside className="min-w-0 lg:sticky lg:top-24">
-            <p className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-3 px-1">
+            <label htmlFor="pricing-service" className="block text-sm font-semibold text-slate-700 mb-1 lg:hidden">
+              Service
+            </label>
+            <select
+              id="pricing-service"
+              value={activeService}
+              onChange={(event) => setActiveService(event.target.value)}
+              className="w-full rounded-xl border border-cleenzo-sky-light bg-white px-3 py-3 text-sm font-semibold text-cleenzo-deep lg:hidden"
+            >
+              {pricing.serviceTabs.map((tab) => (
+                <option key={tab.id} value={tab.id}>{tab.label}</option>
+              ))}
+            </select>
+            <p className="hidden lg:block text-xs font-bold uppercase tracking-widest text-slate-500 mb-3 px-1">
               Select service
             </p>
-            <div className="flex gap-2 overflow-x-auto pb-2 snap-x snap-mandatory flex-nowrap lg:flex-col lg:pb-0 lg:overflow-visible lg:snap-none lg:flex-wrap">
+            <div className="hidden gap-2 lg:flex lg:flex-col">
               {pricing.serviceTabs.map((tab) => {
                 const isActive = activeService === tab.id;
                 return (
                   <button
                     key={tab.id}
                     type="button"
+                    aria-pressed={isActive}
                     onClick={() => {
                       setActiveService(tab.id);
                     }}
@@ -530,15 +535,23 @@ function PricingSection() {
             {activeService === "kg-wash" ? (
               <div className="bg-white border border-cleenzo-sky-light rounded-2xl p-6 sm:p-8 shadow-sm">
                 <h3 className="text-xl font-black text-cleenzo-deep mb-2">Services &amp; prices</h3>
-                <p className="text-slate-600 text-sm mb-6">
+                <p className="text-slate-600 text-sm mb-2">
                   Laundry charged per kilo — stack packing, wash &amp; fold or wash &amp; iron.
                   Premium laundry includes stain removal and individual packing.
                 </p>
+                <p className="mb-4 text-sm text-slate-600">{serviceMeta?.turnaround} · Select a service to book</p>
                 <div className="space-y-3">
                   {pricing.kgServices.map((service) => (
-                    <div
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const name = /premium/i.test(service.name) ? "Premium Laundry"
+                          : /iron/i.test(service.name) ? "Wash & Iron" : "Wash & Fold";
+                        openSchedulePickup({ initialServices: [name] });
+                      }}
+                      aria-label={`Book ${service.name} at ${formatInr(service.price)} per kg`}
                       key={service.name}
-                      className="flex items-center justify-between gap-4 border border-slate-200 rounded-xl px-4 py-4"
+                      className="flex w-full items-center justify-between gap-4 rounded-xl border border-slate-200 px-4 py-4 text-left hover:border-cleenzo"
                     >
                       <div>
                         <p className="font-black text-slate-900">{service.name}</p>
@@ -548,7 +561,7 @@ function PricingSection() {
                         {formatInr(service.price)}
                         <span className="text-sm text-slate-500 font-bold">/kg</span>
                       </p>
-                    </div>
+                    </button>
                   ))}
                 </div>
                 <PriceSearchBar
@@ -565,39 +578,63 @@ function PricingSection() {
               </div>
             ) : (
               <div className="bg-white border border-cleenzo-sky-light rounded-2xl p-4 sm:p-6 md:p-8 shadow-sm">
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+                <div className="flex items-start justify-between gap-3 mb-3">
                   <div>
                     <h3 className="text-xl font-black text-cleenzo-deep">Items &amp; prices</h3>
                     <p className="text-sm text-slate-500 mt-1">
                       {serviceMeta?.label} · {serviceMeta?.turnaround}
                     </p>
                   </div>
-                  <p className="text-xs font-bold uppercase tracking-widest text-cleenzo text-right sm:text-left">
-                    {isFiltering ? filteredItems.length : sectionItems.length} items
-                    {isFiltering ? " shown" : " listed"}
-                  </p>
-                </div>
+                {(homeVisitPath || bookingServices) && (
+                  <button
+                    type="button"
+                    onClick={() => homeVisitPath
+                      ? openForPath(homeVisitPath)
+                      : openSchedulePickup({ initialServices: bookingServices })}
+                    className="rounded-xl bg-cleenzo px-3 py-2 text-xs font-bold sm:px-4 sm:text-sm text-white hover:bg-cleenzo-dark"
+                  >
+                    {homeVisitPath ? "Book a home visit" : "Book a pickup"}
+                  </button>
+                )}
 
-                <CategoryTabs
-                  pricing={pricing}
-                  selectedCategory={selectedCategory}
-                  activeService={activeService}
-                  onSelectSection={handleSelectCategory}
-                />
+                </div>
 
                 <PriceSearchBar
                   value={searchQuery}
                   onChange={handleSearchChange}
-                  placeholder="Type to search — e.g. shirt, saree, blazer…"
+                  placeholder="Search items, e.g. shirt or saree"
                   resultHint={searchHint}
                 />
 
-                <AlphabetFilter
-                  activeLetter={activeLetter}
-                  letterCounts={letterCounts}
-                  onSelectLetter={handleLetterSelect}
-                  totalCount={sectionItems.length}
-                />
+                {sectionItems.length > 0 && !homeVisitPath && (
+                  <div className="mb-4">
+                    <button
+                      type="button"
+                      aria-expanded={showFilters}
+                      aria-controls="pricing-filters"
+                      className="rounded-lg border border-cleenzo-sky-light px-3 py-2 text-sm font-semibold text-cleenzo-deep"
+                      onClick={() => setShowFilters((open) => !open)}
+                    >
+                      Filters{selectedCategory !== ALL_CATEGORY_ID || activeLetter
+                        ? ` · ${[selectedCategory !== ALL_CATEGORY_ID && activeCategoryLabel, activeLetter].filter(Boolean).join(", ")}`
+                        : ""}
+                    </button>
+                    <div id="pricing-filters" hidden={!showFilters} className="mt-3">
+                      <CategoryTabs
+                        pricing={pricing}
+                        selectedCategory={selectedCategory}
+                        activeService={activeService}
+                        onSelectSection={handleSelectCategory}
+                      />
+                      <AlphabetFilter
+                        activeLetter={activeLetter}
+                        letterCounts={letterCounts}
+                        onSelectLetter={handleLetterSelect}
+                        totalCount={sectionItems.length}
+                      />
+                    </div>
+                  </div>
+                )}
 
                 <PriceTable
                   items={displayedItems}
@@ -630,7 +667,10 @@ function PricingSection() {
           </div>
         </div>
 
-        <p className="text-center text-slate-400 text-[11px] sm:text-xs mt-8 max-w-2xl mx-auto">
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+          <p className="text-center text-xs font-semibold text-cleenzo-dark">{pricing.promoStrip}</p>
+        </div>
+        <p className="text-center text-slate-500 text-[11px] sm:text-xs mt-8 max-w-2xl mx-auto">
           {PRICING_SECTION.disclaimer}
         </p>
       </div>

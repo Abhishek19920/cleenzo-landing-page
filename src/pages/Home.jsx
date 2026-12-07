@@ -25,8 +25,8 @@ function Home() {
 
   const firstPageSections = (
     <>
-      <MilestoneStrip />
       <PersonalHeroBanner />
+      <MilestoneStrip />
       <LocalTrustSection />
       <HeaderCarousel />
       {tirangaFirstPage ? <NoidaExtensionSection noida={noida} /> : null}

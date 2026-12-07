@@ -1,5 +1,5 @@
 export function normalizeForMatch(value) {
-  return value.trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+  return value.trim().toLowerCase().replace(/\bsaris?\b/g, "saree").replace(/[^a-z0-9]/g, "");
 }
 
 export function hasSearchQuery(searchQuery) {
@@ -44,7 +44,7 @@ export function filterPricingItems(items, { searchQuery = "", letter = null }) {
   }
 
   if (hasSearchQuery(searchQuery)) {
-    result = result.filter((item) => matchesPricingSearch(item.name, searchQuery));
+    result = result.filter((item) => matchesPricingSearch(`${item.name} ${item.size ?? ""}`, searchQuery));
     return sortPricingSearchResults(result, searchQuery);
   }
 

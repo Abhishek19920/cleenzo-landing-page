@@ -116,7 +116,10 @@ export const WHY_CHOOSE_COMMERCIAL = [
 
 export const TRIAL_OPTIONS = ["10 Towels Free", "5 Bedsheets Free", "2 Staff Uniform Sets Free"];
 
-export const BUSINESS_TYPES = ["Hotel", "PG", "Restaurant", "Salon", "Clinic", "Office", "Other"];
+export const BUSINESS_TYPES = [
+  "Hotel", "PG / Hostel", "Restaurant / Café", "Salon / Spa",
+  "Hospital / Clinic", "Gym / Fitness Centre", "Office", "Other",
+];
 
 export const MONTHLY_VOLUMES = [
   "Less than 500 pcs",

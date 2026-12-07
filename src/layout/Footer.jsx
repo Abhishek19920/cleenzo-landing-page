@@ -13,6 +13,7 @@ import { canonicalPath } from "../seo/routes";
 
 const HUB_LINKS = [
   { label: "Home", to: "/" },
+  { label: "Track order", to: "/order" },
   { label: "Laundry", to: "/laundry-service-ghaziabad" },
   { label: "Dry Cleaning", to: "/dry-cleaning-ghaziabad" },
   { label: "Shoe Cleaning", to: "/shoe-cleaning" },

@@ -5,12 +5,12 @@ function buildWhatsAppMessage(payload) {
     "Hi Cleenzo! I'd like a commercial laundry quote.",
     "",
     `Business: ${payload.business_name}`,
-    `Contact: ${payload.contact_person}`,
+    payload.contact_person ? `Contact: ${payload.contact_person}` : null,
     `Mobile: ${payload.mobile}`,
     payload.email ? `Email: ${payload.email}` : null,
     `Business type: ${payload.business_type}`,
     payload.monthly_volume ? `Monthly volume: ${payload.monthly_volume}` : null,
-    `Pickup address: ${payload.pickup_address}`,
+    payload.pickup_address ? `Pickup address: ${payload.pickup_address}` : null,
     payload.requirement_details ? `Requirements: ${payload.requirement_details}` : null,
   ].filter(Boolean);
 
@@ -33,6 +33,5 @@ export async function submitCommercialLead(payload) {
     // fall through to WhatsApp
   }
 
-  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${buildWhatsAppMessage(payload)}`, "_blank", "noopener,noreferrer");
-  return { ok: true, via: "whatsapp" };
+  return { ok: false, whatsappUrl: `https://wa.me/${WHATSAPP_NUMBER}?text=${buildWhatsAppMessage(payload)}` };
 }

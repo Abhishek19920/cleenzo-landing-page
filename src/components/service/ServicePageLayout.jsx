@@ -6,6 +6,7 @@ import {
   isHomeVisitServicePath,
   useSchedulePickup,
 } from "../../context/SchedulePickupContext";
+import { useWebsitePricing } from "../../hooks/useWebsitePricing";
 import { SERVICE_AREAS } from "../../data/servicePages";
 import {
   FESTIVE_FIRST3_CREDIT_PERCENT,
@@ -390,6 +391,8 @@ function ServiceAreas({ serviceType }) {
 }
 
 function ServiceRates({ rates }) {
+  const { pricing } = useWebsitePricing();
+  const catalogRows = Object.values(pricing.items[rates.serviceId] ?? {}).flat();
   return (
     <section className="bg-white py-14 md:py-16 border-b border-cleenzo-sky-light">
       <div className="max-w-5xl mx-auto px-4 md:px-8">
@@ -403,19 +406,19 @@ function ServiceRates({ rates }) {
             <thead className="bg-cleenzo-pale/60 text-xs font-bold uppercase tracking-wide text-slate-500">
               <tr>
                 <th className="px-4 py-3">SKU</th>
-                <th className="px-4 py-3">Size</th>
-                <th className="px-4 py-3">Area</th>
+                <th className="px-4 py-3">Service</th>
+                <th className="px-4 py-3">Size / area</th>
                 <th className="px-4 py-3">Unit</th>
                 <th className="px-4 py-3 text-right">Price</th>
               </tr>
             </thead>
             <tbody>
-              {rates.rows.map((row) => (
-                <tr key={row.sku} className="border-t border-cleenzo-sky-light">
-                  <td className="px-4 py-3 text-sm font-bold text-slate-500">{row.sku}</td>
+              {catalogRows.map((row) => (
+                <tr key={row.sku ?? row.code ?? `${row.name}:${row.price}`} className="border-t border-cleenzo-sky-light">
+                  <td className="px-4 py-3 text-sm font-bold text-slate-500">{row.sku ?? row.code ?? "—"}</td>
                   <td className="px-4 py-3 text-sm font-semibold text-slate-800">{row.name}</td>
-                  <td className="px-4 py-3 text-sm text-slate-600">{row.size}</td>
-                  <td className="px-4 py-3 text-sm text-slate-600">{row.unit}</td>
+                  <td className="px-4 py-3 text-sm text-slate-600">{row.size ?? "—"}</td>
+                  <td className="px-4 py-3 text-sm text-slate-600">{row.unit ?? "—"}</td>
                   <td className="px-4 py-3 text-sm font-black text-cleenzo text-right whitespace-nowrap">
                     ₹{row.price.toLocaleString("en-IN")}
                   </td>

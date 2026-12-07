@@ -71,6 +71,8 @@ function SchedulePickupModal({ onClose, variant = "pickup", initialServices = []
   const servicesCatalog = isHomeVisit ? HOME_VISIT_SERVICES : PICKUP_SERVICES;
   const benefits = isHomeVisit ? HOME_VISIT_BENEFITS : PICKUP_BENEFITS;
   const [step, setStep] = useState(1);
+  const [areaChecked, setAreaChecked] = useState(false);
+  const [checkingArea, setCheckingArea] = useState(false);
   const [form, setForm] = useState(() => ({
     ...emptyForm,
     services: Array.isArray(initialServices)
@@ -86,14 +88,20 @@ function SchedulePickupModal({ onClose, variant = "pickup", initialServices = []
   const [manualSending, setManualSending] = useState(false);
   const [manualSent, setManualSent] = useState(null);
   const [manualSendError, setManualSendError] = useState("");
+  const dialogRef = useRef(null);
   const requestId = useRef("");
   const manualRequestId = useRef("");
 
   useEffect(() => {
+    const dialog = dialogRef.current;
     const previous = document.body.style.overflow;
+    const trigger = document.activeElement;
+    dialog.showModal();
     document.body.style.overflow = "hidden";
     return () => {
+      dialog.close();
       document.body.style.overflow = previous;
+      if (trigger?.isConnected) trigger.focus();
     };
   }, []);
 
@@ -148,6 +156,28 @@ function SchedulePickupModal({ onClose, variant = "pickup", initialServices = []
   };
 
   const goNext = async () => {
+    if (step === 1 && !areaChecked) {
+      if (!form.city || !/^\d{6}$/.test(form.pincode)) {
+        setError("Select your city and enter a valid 6-digit pincode.");
+        return;
+      }
+      setCheckingArea(true);
+      try {
+        const coverage = await checkPincodeServiceability(form.pincode, { city: form.city });
+        if (coverage?.serviceable === false) {
+          setError("This pincode is outside standard coverage. You can still enter your details for a manual booking request.");
+          setAreaChecked(true);
+          return;
+        }
+      } catch {
+        // The full-address check runs again before scheduling.
+      } finally {
+        setCheckingArea(false);
+      }
+      setAreaChecked(true);
+      setError("");
+      return;
+    }
     if (step === 1) {
       const message = validateDetails();
       if (message) {
@@ -249,17 +279,22 @@ function SchedulePickupModal({ onClose, variant = "pickup", initialServices = []
   const selectedDay = slots?.days?.find((day) => day.date === form.pickupDate);
 
   return (
-    <div
-      className="fixed inset-0 z-[300] bg-white"
-      role="dialog"
-      aria-modal="true"
+    <dialog
+      ref={dialogRef}
+      className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none border-0 bg-white p-0"
       aria-labelledby="pickup-modal-title"
+      onCancel={(event) => {
+        event.preventDefault();
+        if (!submitting) onClose();
+      }}
     >
       <div className="flex h-full min-h-0 flex-col lg:flex-row">
-        <aside className="relative flex shrink-0 flex-col justify-between bg-gradient-to-b from-cleenzo-deep to-cleenzo px-6 py-6 text-white lg:w-[340px] lg:px-8 lg:py-8">
+        <aside className="relative flex shrink-0 flex-col justify-between bg-gradient-to-b from-cleenzo-deep to-cleenzo px-5 py-4 text-white lg:w-[340px] lg:px-8 lg:py-8">
           <div>
             <div className="flex items-center justify-between">
-              <CleenzoLogo className="h-9 w-auto" width={120} height={40} />
+              <span className="inline-flex rounded-lg bg-white px-2 py-1">
+                <CleenzoLogo className="h-7 w-auto" width={120} height={54} />
+              </span>
               <button
                 type="button"
                 onClick={onClose}
@@ -268,10 +303,10 @@ function SchedulePickupModal({ onClose, variant = "pickup", initialServices = []
                 Close
               </button>
             </div>
-            <h2 id="pickup-modal-title" className="mt-8 text-3xl font-black leading-tight lg:mt-16 lg:text-4xl">
+            <h2 id="pickup-modal-title" className="mt-3 text-2xl font-extrabold leading-tight lg:mt-16 lg:text-4xl">
               {isHomeVisit ? "Book a Home Visit." : "Book Your Free Pickup."}
             </h2>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/85">
+            <p className="mt-2 max-w-xs text-sm leading-relaxed text-white/90 lg:mt-4">
               {isHomeVisit
                 ? "Takes 2 minutes. We’ll schedule a technician visit for sofa, carpet, or curtain cleaning."
                 : "Takes 2 minutes. We’ll confirm within 30 minutes. Free pickup, free delivery."}
@@ -350,7 +385,9 @@ function SchedulePickupModal({ onClose, variant = "pickup", initialServices = []
               ) : (
                 <>
                   {step === 1 ? (
-                    <DetailsStep form={form} setField={setField} isHomeVisit={isHomeVisit} />
+                    areaChecked
+                      ? <DetailsStep form={form} setField={setField} isHomeVisit={isHomeVisit} />
+                      : <AreaStep form={form} setField={setField} checking={checkingArea} />
                   ) : null}
                   {step === 2 ? (
                     <ServicesStep
@@ -381,12 +418,13 @@ function SchedulePickupModal({ onClose, variant = "pickup", initialServices = []
                   ) : null}
 
                   <div className="mt-6 flex gap-3">
-                    {step > 1 ? (
+                    {step > 1 || areaChecked ? (
                       <button
                         type="button"
                         onClick={() => {
                           setError("");
-                          setStep((current) => current - 1);
+                          if (step === 1) setAreaChecked(false);
+                          else setStep((current) => current - 1);
                         }}
                         className="rounded-2xl border border-slate-200 bg-white px-5 py-4 font-semibold text-slate-700"
                       >
@@ -397,9 +435,11 @@ function SchedulePickupModal({ onClose, variant = "pickup", initialServices = []
                       <button
                         type="button"
                         onClick={goNext}
+                        disabled={checkingArea}
                         className="flex-1 rounded-2xl bg-cleenzo py-4 text-base font-bold text-white hover:bg-cleenzo-dark"
                       >
-                        {step === 1 ? "Continue to Services →" : "Continue →"}
+                        {checkingArea ? "Checking coverage…" : step === 1 && !areaChecked
+                          ? "Check coverage" : step === 1 ? "Continue to services" : "Continue"}
                       </button>
                     ) : (
                       <button
@@ -432,7 +472,7 @@ function SchedulePickupModal({ onClose, variant = "pickup", initialServices = []
           }}
         />
       ) : null}
-    </div>
+    </dialog>
   );
 }
 
@@ -450,10 +490,47 @@ function Field({ id, label, children }) {
 const inputClass =
   "w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-cleenzo/30";
 
+function AreaStep({ form, setField, checking }) {
+  return (
+    <div>
+      <h3 className="text-3xl font-black text-slate-900">Check service coverage</h3>
+      {form.services.length > 0 && (
+        <p className="mt-2 text-sm text-slate-600">Selected service · {form.services.join(", ")}</p>
+      )}
+      <div className="mt-6 space-y-4">
+        <Field id="pickup-city" label="City *">
+          <select
+            id="pickup-city"
+            disabled={checking}
+            value={form.city}
+            onChange={(e) => setField("city", e.target.value)}
+            className={inputClass}
+          >
+            <option value="">Select your city</option>
+            {CITIES.map((city) => <option key={city} value={city}>{city}</option>)}
+          </select>
+        </Field>
+        <Field id="pickup-pincode" label="Pincode *">
+          <input
+            id="pickup-pincode"
+            disabled={checking}
+            value={form.pincode}
+            onChange={(e) => setField("pincode", e.target.value.replace(/\D/g, "").slice(0, 6))}
+            inputMode="numeric"
+            autoComplete="postal-code"
+            className={inputClass}
+          />
+        </Field>
+      </div>
+    </div>
+  );
+}
+
 function DetailsStep({ form, setField, isHomeVisit }) {
   return (
     <div>
-      <h3 className="text-3xl font-black text-slate-900">Your Details</h3>
+      <h3 className="text-3xl font-black text-slate-900">Your details</h3>
+      <p className="mt-2 text-sm font-semibold text-slate-700">{form.city} · {form.pincode}</p>
       <p className="mt-2 text-sm text-slate-500">
         {isHomeVisit
           ? "We’ll use this to schedule your home visit and send updates."
@@ -480,21 +557,6 @@ function DetailsStep({ form, setField, isHomeVisit }) {
             className={inputClass}
           />
         </Field>
-        <Field id="pickup-city" label="City *">
-          <select
-            id="pickup-city"
-            value={form.city}
-            onChange={(e) => setField("city", e.target.value)}
-            className={inputClass}
-          >
-            <option value="">Select your city</option>
-            {CITIES.map((city) => (
-              <option key={city} value={city}>
-                {city}
-              </option>
-            ))}
-          </select>
-        </Field>
         <Field id="pickup-address" label="Full Address *">
           <textarea
             id="pickup-address"
@@ -505,20 +567,6 @@ function DetailsStep({ form, setField, isHomeVisit }) {
             className={`${inputClass} resize-none`}
           />
         </Field>
-        <Field id="pickup-pincode" label="Pincode *">
-          <input
-            id="pickup-pincode"
-            value={form.pincode}
-            onChange={(e) => setField("pincode", e.target.value.replace(/\D/g, "").slice(0, 6))}
-            inputMode="numeric"
-            autoComplete="postal-code"
-            className={inputClass}
-          />
-        </Field>
-        <p className="text-xs text-slate-500 sm:col-span-2">
-          We check your pincode against Cleenzo&apos;s doorstep coverage. Outside
-          areas can still try a manual booking by calling the store.
-        </p>
       </div>
     </div>
   );

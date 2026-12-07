@@ -42,6 +42,7 @@ function App() {
             <Route path="privacy" element={<PrivacyPolicyPage />} />
             <Route path="account-deletion" element={<AccountDeletionPage />} />
             <Route path="terms" element={<TermsOfServicePage />} />
+            <Route path="order" element={<OrderTrackingPage />} />
             <Route path="order/:accessToken" element={<OrderTrackingPage />} />
             <Route path="invoice/:accessToken" element={<OrderTrackingPage />} />
             <Route path="blog" element={<BlogPage />} />

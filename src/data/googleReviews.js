@@ -6,12 +6,6 @@ export const GOOGLE_REVIEWS_URL =
 
 export const GOOGLE_REVIEWS_SHARE_URL = "https://share.google/3zkT1fsx3LxTCzI07";
 
-export const GOOGLE_RATING = {
-  value: 5.0,
-  count: 5,
-  label: "5.0 on Google",
-};
-
 /** Verified quotes from Google Maps / Search listing. */
 export const GOOGLE_REVIEWS = [
   {

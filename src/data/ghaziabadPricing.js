@@ -78,16 +78,6 @@ export const GHAZIABAD_PRICING = {
       "icon": "🛏️"
     },
     {
-      "id": "bags",
-      "label": "Bags",
-      "icon": "👜"
-    },
-    {
-      "id": "leather-bags",
-      "label": "Leather Bags",
-      "icon": "🧳"
-    },
-    {
       "id": "kids",
       "label": "Kids",
       "icon": "🧒"
@@ -98,64 +88,19 @@ export const GHAZIABAD_PRICING = {
       "icon": "💎"
     },
     {
-      "id": "soft-toys",
-      "label": "Soft Toys",
-      "icon": "🧸"
-    },
-    {
-      "id": "teddy-bears",
-      "label": "Teddy Bears",
-      "icon": "🐻"
-    },
-    {
-      "id": "plush-toys",
-      "label": "Plush Toys",
-      "icon": "🦄"
-    },
-    {
-      "id": "dolls",
-      "label": "Dolls",
-      "icon": "🎎"
-    },
-    {
-      "id": "fiber-plastic-toys",
-      "label": "Fiber / Plastic Toys",
-      "icon": "🧩"
-    },
-    {
-      "id": "action-figures",
-      "label": "Action Figures",
-      "icon": "🦸"
-    },
-    {
-      "id": "baby-toys",
-      "label": "Baby Toys",
-      "icon": "🍼"
-    },
-    {
-      "id": "ride-on-toys",
-      "label": "Ride-on / Large Toys",
-      "icon": "🚗"
-    },
-    {
-      "id": "toy-special",
-      "label": "Special",
+      "id": "blanket-items",
+      "label": "Blanket",
       "icon": "✨"
     },
     {
-      "id": "divine-textiles",
-      "label": "Divine Textiles",
-      "icon": "🙏"
+      "id": "quilt-items",
+      "label": "Quilt",
+      "icon": "✨"
     },
     {
-      "id": "carpet",
-      "label": "Carpet",
-      "icon": "🧽"
-    },
-    {
-      "id": "sofa",
-      "label": "Sofa",
-      "icon": "🛋️"
+      "id": "woolen",
+      "label": "Woolen",
+      "icon": "✨"
     }
   ],
   "kgServices": [
@@ -180,15 +125,1425 @@ export const GHAZIABAD_PRICING = {
   ],
   "items": {
     "dry-clean": {
+      "blanket-items": [
+        {
+          "name": "AC Blanket",
+          "price": 349
+        },
+        {
+          "name": "AC Blanket",
+          "price": 449
+        },
+        {
+          "name": "Baby / Kids Blanket",
+          "price": 199
+        },
+        {
+          "name": "Blanket / Comforter",
+          "price": 299
+        },
+        {
+          "name": "Blanket / Comforter",
+          "price": 399
+        },
+        {
+          "name": "Blanket Cover",
+          "price": 199
+        },
+        {
+          "name": "Blanket Cover",
+          "price": 249
+        },
+        {
+          "name": "Blanket Duvet",
+          "price": 699
+        },
+        {
+          "name": "Blanket Duvet",
+          "price": 899
+        },
+        {
+          "name": "Heavy / Winter Blanket",
+          "price": 499
+        },
+        {
+          "name": "Heavy / Winter Blanket",
+          "price": 599
+        }
+      ],
+      "woolen": [
+        {
+          "name": "Coat Branded",
+          "price": 329
+        },
+        {
+          "name": "Coat Designer",
+          "price": 399
+        },
+        {
+          "name": "Coat Woolen",
+          "price": 459
+        },
+        {
+          "name": "Jacket Full - H",
+          "price": 399
+        },
+        {
+          "name": "Jacket Full - M",
+          "price": 369
+        },
+        {
+          "name": "Jacket Full Branded",
+          "price": 430
+        },
+        {
+          "name": "Jacket Half - H",
+          "price": 329
+        },
+        {
+          "name": "Jacket Half - M",
+          "price": 299
+        },
+        {
+          "name": "Jacket Half Branded",
+          "price": 319
+        },
+        {
+          "name": "Kids Sweat Pants",
+          "price": 199
+        },
+        {
+          "name": "Kids Sweat Shirt",
+          "price": 199
+        },
+        {
+          "name": "Leather Over Coat",
+          "price": 709
+        },
+        {
+          "name": "Sweat Pants",
+          "price": 229
+        }
+      ],
+      "quilt-items": [
+        {
+          "name": "Quilt",
+          "price": 449
+        },
+        {
+          "name": "Quilt",
+          "price": 549
+        },
+        {
+          "name": "Quilt Cover",
+          "price": 249
+        },
+        {
+          "name": "Quilt Cover",
+          "price": 349
+        }
+      ],
+      "household": [
+        {
+          "name": "Bag",
+          "price": 550
+        },
+        {
+          "name": "Bagpack Large",
+          "price": 499
+        },
+        {
+          "name": "Bagpack Medium",
+          "price": 349
+        },
+        {
+          "name": "Bagpack Small",
+          "price": 299
+        },
+        {
+          "name": "Bath Mat ( Large )",
+          "price": 89
+        },
+        {
+          "name": "Bath Mat ( Small )",
+          "price": 49
+        },
+        {
+          "name": "Bath Robe ( Big )",
+          "price": 89
+        },
+        {
+          "name": "Bath Robe ( Medium )",
+          "price": 69
+        },
+        {
+          "name": "Bath Robe ( Small )",
+          "price": 59
+        },
+        {
+          "name": "Bath Towel",
+          "price": 59
+        },
+        {
+          "name": "Bed Cover Double",
+          "price": 349
+        },
+        {
+          "name": "Bed Cover Single",
+          "price": 249
+        },
+        {
+          "name": "Bed Sheet Double",
+          "price": 199
+        },
+        {
+          "name": "Bed Sheet Single",
+          "price": 119
+        },
+        {
+          "name": "Blanket Double",
+          "price": 449
+        },
+        {
+          "name": "Blanket Duvet ( Double )",
+          "price": 899
+        },
+        {
+          "name": "Blanket Duvet ( Single )",
+          "price": 699
+        },
+        {
+          "name": "Blanket Single",
+          "price": 349
+        },
+        {
+          "name": "Curtain - Cotton [Per Panel]",
+          "price": 229
+        },
+        {
+          "name": "Curtain - Embroidery Work [Per Panel]",
+          "price": 269
+        },
+        {
+          "name": "Curtain - Lace [Per Panel]",
+          "price": 289
+        },
+        {
+          "name": "Curtain - With Lining [Per Panel]",
+          "price": 349
+        },
+        {
+          "name": "Curtain - Without Lining [Per Panel]",
+          "price": 239
+        },
+        {
+          "name": "Cushion Cover Embroidery ( Small / Medium / Large size )",
+          "price": 169
+        },
+        {
+          "name": "Cushion Cover Normal ( Large )",
+          "price": 119
+        },
+        {
+          "name": "Cushion Cover Normal ( Medium )",
+          "price": 89
+        },
+        {
+          "name": "Cushion Cover Normal ( Small )",
+          "price": 69
+        },
+        {
+          "name": "Face Towel",
+          "price": 39
+        },
+        {
+          "name": "Foot Mat ( 1ft * 2ft )",
+          "price": 59
+        },
+        {
+          "name": "Gamosa",
+          "price": 54
+        },
+        {
+          "name": "Hand Towel",
+          "price": 49
+        },
+        {
+          "name": "Handgloves",
+          "price": 99
+        },
+        {
+          "name": "Laptop Bag",
+          "price": 399
+        },
+        {
+          "name": "Leather Bag ( Large )",
+          "price": 849
+        },
+        {
+          "name": "Leather Bag ( Medium )",
+          "price": 599
+        },
+        {
+          "name": "Leather Bag ( Small )",
+          "price": 449
+        },
+        {
+          "name": "Mosquito Net",
+          "price": 299
+        },
+        {
+          "name": "Oven Gloves ( Set )",
+          "price": 129
+        },
+        {
+          "name": "Pillow Cover - Cotton / Terry Cotton",
+          "price": 49
+        },
+        {
+          "name": "Pillow Cover - Embroidery",
+          "price": 99
+        },
+        {
+          "name": "Pillow Cover 2 pcs Set",
+          "price": 65
+        },
+        {
+          "name": "Pram",
+          "price": 399
+        },
+        {
+          "name": "Quilt ( Double )",
+          "price": 549
+        },
+        {
+          "name": "Quilt ( Single )",
+          "price": 449
+        },
+        {
+          "name": "Quilt Cover ( Double )",
+          "price": 349
+        },
+        {
+          "name": "Quilt Cover ( Single )",
+          "price": 249
+        },
+        {
+          "name": "Razai",
+          "price": 479
+        },
+        {
+          "name": "Sofa cover - Embroidery work ( Single )",
+          "price": 479
+        },
+        {
+          "name": "Sofa cover - Lace ( Single )",
+          "price": 399
+        },
+        {
+          "name": "Sofa cover - Normal ( Single )",
+          "price": 349
+        },
+        {
+          "name": "Stuff Toy Big",
+          "price": 299
+        },
+        {
+          "name": "Stuff Toy Medium",
+          "price": 199
+        },
+        {
+          "name": "Stuff Toy Small",
+          "price": 119
+        },
+        {
+          "name": "Suit Case Big",
+          "price": 499
+        },
+        {
+          "name": "Suit Case Medium",
+          "price": 399
+        },
+        {
+          "name": "Suit Case Small",
+          "price": 249
+        },
+        {
+          "name": "Table Cloth Big",
+          "price": 149
+        },
+        {
+          "name": "Table Cloth Small",
+          "price": 89
+        },
+        {
+          "name": "Table Runner - Fancy",
+          "price": 179
+        },
+        {
+          "name": "Table Runner Embroidery",
+          "price": 229
+        },
+        {
+          "name": "Travel pillow with beads",
+          "price": 349
+        },
+        {
+          "name": "Travel pillow without beads",
+          "price": 299
+        }
+      ],
+      "luxury": [
+        {
+          "name": "Bed Cover Double / King",
+          "price": 399
+        },
+        {
+          "name": "Bed Cover Single",
+          "price": 279
+        },
+        {
+          "name": "Bed Sheet Double / King",
+          "price": 229
+        },
+        {
+          "name": "Bed Sheet Single",
+          "price": 139
+        },
+        {
+          "name": "Blanket Double",
+          "price": 499
+        },
+        {
+          "name": "Blanket Single",
+          "price": 399
+        },
+        {
+          "name": "Blouse",
+          "price": 199
+        },
+        {
+          "name": "Blouse / Top",
+          "price": 299
+        },
+        {
+          "name": "Choli + Lehenga",
+          "price": 799
+        },
+        {
+          "name": "Choli + Lehenga + Dupatta",
+          "price": 999
+        },
+        {
+          "name": "Coat",
+          "price": 649
+        },
+        {
+          "name": "Coat - Short",
+          "price": 499
+        },
+        {
+          "name": "Curtain - With Lining [Per Panel]",
+          "price": 399
+        },
+        {
+          "name": "Curtain - Without Lining [Per Panel]",
+          "price": 269
+        },
+        {
+          "name": "Cushion Cover Big",
+          "price": 139
+        },
+        {
+          "name": "Cushion Cover Small",
+          "price": 79
+        },
+        {
+          "name": "Dress",
+          "price": 599
+        },
+        {
+          "name": "Dupatta",
+          "price": 189
+        },
+        {
+          "name": "Dupatta Designer",
+          "price": 249
+        },
+        {
+          "name": "Jacket - Short ( including leather ) (Men)",
+          "price": 899
+        },
+        {
+          "name": "Jacket - Short ( including leather ) (Women)",
+          "price": 499
+        },
+        {
+          "name": "Kameez / Kurta (Men)",
+          "price": 199
+        },
+        {
+          "name": "Kameez / Kurta (Women)",
+          "price": 349
+        },
+        {
+          "name": "Kurta + Pants / Salwar / Churidar",
+          "price": 425
+        },
+        {
+          "name": "Kurta + Pants / Salwar / Churidar + Dupatta",
+          "price": 599
+        },
+        {
+          "name": "Ladies Suit 2 Pc",
+          "price": 399
+        },
+        {
+          "name": "Ladies Suit 3 Pc",
+          "price": 499
+        },
+        {
+          "name": "Lehenga / Flared Skirt",
+          "price": 699
+        },
+        {
+          "name": "Overcoat (Men)",
+          "price": 449
+        },
+        {
+          "name": "Overcoat (Women)",
+          "price": 539
+        },
+        {
+          "name": "Pyjama / Pants / Salwar / Churidar",
+          "price": 129
+        },
+        {
+          "name": "Quilt Cover ( Double )",
+          "price": 399
+        },
+        {
+          "name": "Quilt Cover ( Single )",
+          "price": 279
+        },
+        {
+          "name": "Quilt Double",
+          "price": 599
+        },
+        {
+          "name": "Quilt Single",
+          "price": 499
+        },
+        {
+          "name": "Saree ( Embroidered / Heavy )",
+          "price": 599
+        },
+        {
+          "name": "Shawl - Pashmina",
+          "price": 899
+        },
+        {
+          "name": "Shawl - Toosh",
+          "price": 999
+        },
+        {
+          "name": "Sherwani / Achkan (Men)",
+          "price": 399
+        },
+        {
+          "name": "Sherwani / Achkan (Women)",
+          "price": 1199
+        },
+        {
+          "name": "Shirt (Men)",
+          "price": 139
+        },
+        {
+          "name": "Shirt (Women)",
+          "price": 179
+        },
+        {
+          "name": "Suit 2 Pc",
+          "price": 899
+        },
+        {
+          "name": "Suit 3 Pc",
+          "price": 1099
+        },
+        {
+          "name": "Sweater / Cardigan - Full Sleeve (Men)",
+          "price": 249
+        },
+        {
+          "name": "Sweater / Cardigan - Full Sleeve (Women)",
+          "price": 479
+        },
+        {
+          "name": "Sweater / Cardigan - Sleeveless (Men)",
+          "price": 199
+        },
+        {
+          "name": "Sweater / Cardigan - Sleeveless (Women)",
+          "price": 419
+        },
+        {
+          "name": "Wedding Sherwani set",
+          "price": 799
+        },
+        {
+          "name": "Wedding Sherwani set Designer",
+          "price": 999
+        },
+        {
+          "name": "Wedding Suit ( 3 pcs )",
+          "price": 899
+        },
+        {
+          "name": "Wedding Suit Designer ( 3 pcs )",
+          "price": 1199
+        },
+        {
+          "name": "Wedding Tuxedo ( 3 pcs )",
+          "price": 799
+        },
+        {
+          "name": "Wedding Tuxedo Designer ( 3 pcs )",
+          "price": 899
+        }
+      ],
+      "men": [
+        {
+          "name": "Belt",
+          "price": 59
+        },
+        {
+          "name": "Blazer / Coat - Long",
+          "price": 399
+        },
+        {
+          "name": "Blazer / Coat - Short",
+          "price": 299
+        },
+        {
+          "name": "Boots leather",
+          "price": 599
+        },
+        {
+          "name": "Cap ( Casual / Woolen )",
+          "price": 99
+        },
+        {
+          "name": "Combo - Shirt and Pant",
+          "price": 149
+        },
+        {
+          "name": "Dhoti / Lungi ( Silk )",
+          "price": 119
+        },
+        {
+          "name": "Dhoti Heavy",
+          "price": 169
+        },
+        {
+          "name": "Dhoti Normal",
+          "price": 109
+        },
+        {
+          "name": "Formal and Casual Trousers / Pants",
+          "price": 109
+        },
+        {
+          "name": "Gloves ( Leather )",
+          "price": 369
+        },
+        {
+          "name": "Gloves ( Woolen )",
+          "price": 69
+        },
+        {
+          "name": "Handkerchief",
+          "price": 29
+        },
+        {
+          "name": "Hats",
+          "price": 129
+        },
+        {
+          "name": "Indo Western",
+          "price": 696
+        },
+        {
+          "name": "Jacket - Faux fur Long",
+          "price": 899
+        },
+        {
+          "name": "Jacket - Faux fur Short",
+          "price": 799
+        },
+        {
+          "name": "Jacket Leather",
+          "price": 799
+        },
+        {
+          "name": "Jacket Normal Long",
+          "price": 249
+        },
+        {
+          "name": "Jacket Normal Short",
+          "price": 299
+        },
+        {
+          "name": "Jacket Puffer Long",
+          "price": 399
+        },
+        {
+          "name": "Jacket Puffer Short",
+          "price": 299
+        },
+        {
+          "name": "Jacket Rexine",
+          "price": 299
+        },
+        {
+          "name": "Jeans",
+          "price": 139
+        },
+        {
+          "name": "Joggers",
+          "price": 179
+        },
+        {
+          "name": "Kurta ( Cotton )",
+          "price": 159
+        },
+        {
+          "name": "Kurta ( Silk )",
+          "price": 199
+        },
+        {
+          "name": "Kurta Heavy",
+          "price": 229
+        },
+        {
+          "name": "Kurta Payjama ( Heavy )",
+          "price": 349
+        },
+        {
+          "name": "Kurta Payjama ( Light )",
+          "price": 199
+        },
+        {
+          "name": "Muffler ( Woolen / Pashmina )",
+          "price": 219
+        },
+        {
+          "name": "Pagdi",
+          "price": 155
+        },
+        {
+          "name": "Parka Coat < Fur Inside > Long",
+          "price": 299
+        },
+        {
+          "name": "Parka Coat < Fur Inside > Short",
+          "price": 249
+        },
+        {
+          "name": "Pocket Square",
+          "price": 29
+        },
+        {
+          "name": "Pyjama",
+          "price": 99
+        },
+        {
+          "name": "Safari Shirt & Pant",
+          "price": 249
+        },
+        {
+          "name": "Shawl - Pashmina",
+          "price": 699
+        },
+        {
+          "name": "Shawl - Toosh",
+          "price": 999
+        },
+        {
+          "name": "Shawl / Lohi",
+          "price": 199
+        },
+        {
+          "name": "Shawl / Naga",
+          "price": 299
+        },
+        {
+          "name": "Sherwani",
+          "price": 399
+        },
+        {
+          "name": "Shirt",
+          "price": 109
+        },
+        {
+          "name": "Shirt & Dhoti ( Silk )",
+          "price": 179
+        },
+        {
+          "name": "Shoes Leather / Suede / Nubuck",
+          "price": 549
+        },
+        {
+          "name": "Shoes Sports",
+          "price": 349
+        },
+        {
+          "name": "Shorts",
+          "price": 69
+        },
+        {
+          "name": "Slipper / Chappal",
+          "price": 99
+        },
+        {
+          "name": "Slipper / Chappal Premium",
+          "price": 149
+        },
+        {
+          "name": "Socks Pair",
+          "price": 49
+        },
+        {
+          "name": "Suit 2 Pc",
+          "price": 359
+        },
+        {
+          "name": "Suit 3 Pc",
+          "price": 449
+        },
+        {
+          "name": "Sweater / Cardigan - Full Sleeve",
+          "price": 199
+        },
+        {
+          "name": "Sweater / Cardigan - Sleeveless",
+          "price": 169
+        },
+        {
+          "name": "Sweatshirt / Jumper",
+          "price": 199
+        },
+        {
+          "name": "Swimming Trunks",
+          "price": 50
+        },
+        {
+          "name": "T - Shirt",
+          "price": 109
+        },
+        {
+          "name": "Thermal",
+          "price": 99
+        },
+        {
+          "name": "Tie",
+          "price": 69
+        },
+        {
+          "name": "Track Pant",
+          "price": 95
+        },
+        {
+          "name": "Track Suit",
+          "price": 179
+        },
+        {
+          "name": "Trousers",
+          "price": 129
+        },
+        {
+          "name": "Turban",
+          "price": 149
+        },
+        {
+          "name": "Vest",
+          "price": 129
+        },
+        {
+          "name": "Waist Coat",
+          "price": 149
+        },
+        {
+          "name": "Wallet",
+          "price": 249
+        },
+        {
+          "name": "Wedding Sherwani set",
+          "price": 599
+        },
+        {
+          "name": "Wedding Sherwani set Designer",
+          "price": 799
+        },
+        {
+          "name": "Wedding Suit ( 3 pcs )",
+          "price": 899
+        },
+        {
+          "name": "Wedding Suit Designer ( 3 pcs )",
+          "price": 1199
+        },
+        {
+          "name": "Wedding Tuxedo ( 3 pcs )",
+          "price": 799
+        },
+        {
+          "name": "Wedding Tuxedo Designer ( 3 pcs )",
+          "price": 999
+        },
+        {
+          "name": "Wind Cheater / Rain Jacket",
+          "price": 107
+        }
+      ],
+      "women": [
+        {
+          "name": "Belt",
+          "price": 59
+        },
+        {
+          "name": "Blouse",
+          "price": 99
+        },
+        {
+          "name": "Blouse Designer",
+          "price": 159
+        },
+        {
+          "name": "Blouse Heavy Work",
+          "price": 129
+        },
+        {
+          "name": "Blouse Normal",
+          "price": 99
+        },
+        {
+          "name": "Boot",
+          "price": 399
+        },
+        {
+          "name": "Cap ( Casual / Woolen )",
+          "price": 99
+        },
+        {
+          "name": "Caps Woolen",
+          "price": 129
+        },
+        {
+          "name": "Chadar",
+          "price": 199
+        },
+        {
+          "name": "Chadar Muga and Pator",
+          "price": 239
+        },
+        {
+          "name": "Choli",
+          "price": 299
+        },
+        {
+          "name": "Choli + Lehenga + Dupatta",
+          "price": 699
+        },
+        {
+          "name": "Coat - Long",
+          "price": 229
+        },
+        {
+          "name": "Coat - Short",
+          "price": 179
+        },
+        {
+          "name": "Designer Choli + Lehenga + Duppatta",
+          "price": 1499
+        },
+        {
+          "name": "Designer Kurta",
+          "price": 299
+        },
+        {
+          "name": "Designer Lehenga / ghagra",
+          "price": 399
+        },
+        {
+          "name": "Dhara",
+          "price": 359
+        },
+        {
+          "name": "Dress",
+          "price": 149
+        },
+        {
+          "name": "Dress ( Cotton )",
+          "price": 219
+        },
+        {
+          "name": "Dress ( Heavy )",
+          "price": 449
+        },
+        {
+          "name": "Dress / Frock / Jumpsuit Long",
+          "price": 189
+        },
+        {
+          "name": "Dress / Frock / Jumpsuit Short",
+          "price": 149
+        },
+        {
+          "name": "Dress Indo western",
+          "price": 699
+        },
+        {
+          "name": "Dungaree Long",
+          "price": 239
+        },
+        {
+          "name": "Dungaree Short",
+          "price": 169
+        },
+        {
+          "name": "Dupatta",
+          "price": 99
+        },
+        {
+          "name": "Dupatta Heavy Work",
+          "price": 149
+        },
+        {
+          "name": "Formal And Semi Formal Trouser",
+          "price": 159
+        },
+        {
+          "name": "Formal Gown Long Heavy work",
+          "price": 359
+        },
+        {
+          "name": "Formal Gown Long Normal",
+          "price": 239
+        },
+        {
+          "name": "Formal Gown Short Heavy Work",
+          "price": 299
+        },
+        {
+          "name": "Formal Gown Short Normal",
+          "price": 179
+        },
+        {
+          "name": "Frock Premium Embroidery Work",
+          "price": 499
+        },
+        {
+          "name": "Garo Dakmanda Heavy",
+          "price": 275
+        },
+        {
+          "name": "Garo Dakmanda Normal",
+          "price": 191
+        },
+        {
+          "name": "Ghagra 3pc( n )",
+          "price": 699
+        },
+        {
+          "name": "Ghagra Heavy 3pcs( d )",
+          "price": 899
+        },
+        {
+          "name": "Gloves Leather",
+          "price": 369
+        },
+        {
+          "name": "Gloves Woolen",
+          "price": 69
+        },
+        {
+          "name": "Handkerchief",
+          "price": 29
+        },
+        {
+          "name": "Hats",
+          "price": 99
+        },
+        {
+          "name": "Innerwear / Undergarments",
+          "price": 49
+        },
+        {
+          "name": "Jacket - Faux fur Long",
+          "price": 399
+        },
+        {
+          "name": "Jacket - Faux fur Short",
+          "price": 299
+        },
+        {
+          "name": "Jacket Leather",
+          "price": 799
+        },
+        {
+          "name": "Jacket Normal Long",
+          "price": 299
+        },
+        {
+          "name": "Jacket Normal Short",
+          "price": 199
+        },
+        {
+          "name": "Jacket Puffer Long",
+          "price": 399
+        },
+        {
+          "name": "Jacket Puffer Short",
+          "price": 299
+        },
+        {
+          "name": "Jacket Rexine",
+          "price": 239
+        },
+        {
+          "name": "Jainkyrshah",
+          "price": 179
+        },
+        {
+          "name": "Jainsem",
+          "price": 359
+        },
+        {
+          "name": "Jeans",
+          "price": 149
+        },
+        {
+          "name": "Jeggings",
+          "price": 129
+        },
+        {
+          "name": "Kameez / Kurta",
+          "price": 119
+        },
+        {
+          "name": "Kameez / Kurti Cotton",
+          "price": 139
+        },
+        {
+          "name": "Kesa Pator Chaddar",
+          "price": 109
+        },
+        {
+          "name": "Kesa Pator Mekhela",
+          "price": 299
+        },
+        {
+          "name": "Kesa Pator Mekhela Chaddar 3pcs",
+          "price": 399
+        },
+        {
+          "name": "Khasi Dhara Munga",
+          "price": 359
+        },
+        {
+          "name": "Khasi Jainsem Heavy",
+          "price": 299
+        },
+        {
+          "name": "Khasi Jainsem Light",
+          "price": 249
+        },
+        {
+          "name": "Kurta + Pants / Salwar / Churidar",
+          "price": 199
+        },
+        {
+          "name": "Kurta + Pants / Salwar / Churidar + Dupatta",
+          "price": 299
+        },
+        {
+          "name": "Ladies Suit 2pcs",
+          "price": 299
+        },
+        {
+          "name": "Ladies Suit 3pcs",
+          "price": 399
+        },
+        {
+          "name": "Lehenga / Flared Skirt",
+          "price": 359
+        },
+        {
+          "name": "Lehenga / Ghagra",
+          "price": 399
+        },
+        {
+          "name": "Lehenga Designer",
+          "price": 719
+        },
+        {
+          "name": "Lehenga Heavy Work",
+          "price": 479
+        },
+        {
+          "name": "Lehenga Medium Work",
+          "price": 419
+        },
+        {
+          "name": "Lehenga Normal Work",
+          "price": 359
+        },
+        {
+          "name": "Manipuri / Mizo / Naga ( Wrap around Skirt ) Heavy",
+          "price": 359
+        },
+        {
+          "name": "Manipuri / Mizo / Naga ( Wrap around Skirt ) Normal",
+          "price": 239
+        },
+        {
+          "name": "Mekhela Chaddar 3pcs",
+          "price": 399
+        },
+        {
+          "name": "Mekhela Muga and Pator",
+          "price": 199
+        },
+        {
+          "name": "Mekhela Normal",
+          "price": 179
+        },
+        {
+          "name": "Muffler Pashmina",
+          "price": 219
+        },
+        {
+          "name": "Muffler Woolen",
+          "price": 149
+        },
+        {
+          "name": "Muga Chaddar",
+          "price": 109
+        },
+        {
+          "name": "Muga Mekhela",
+          "price": 299
+        },
+        {
+          "name": "Muga Mekhela Chaddar 3pcs",
+          "price": 399
+        },
+        {
+          "name": "Night Dress",
+          "price": 95
+        },
+        {
+          "name": "Palazo Pant",
+          "price": 139
+        },
+        {
+          "name": "Parka Coat Long",
+          "price": 329
+        },
+        {
+          "name": "Parka Coat Short",
+          "price": 279
+        },
+        {
+          "name": "Pator Chaddar",
+          "price": 109
+        },
+        {
+          "name": "Pator Mekhela",
+          "price": 299
+        },
+        {
+          "name": "Pator Mekhela Chaddar 3pcs",
+          "price": 399
+        },
+        {
+          "name": "Peticoat Cotton",
+          "price": 79
+        },
+        {
+          "name": "Peticoat Woolen",
+          "price": 119
+        },
+        {
+          "name": "Plazzo / Sharara Heavy Work",
+          "price": 119
+        },
+        {
+          "name": "Plazzo / Sharara Normal",
+          "price": 95
+        },
+        {
+          "name": "Purse",
+          "price": 199
+        },
+        {
+          "name": "Pyjama / Pants / Salwar / Churidar / Palazo Pants",
+          "price": 99
+        },
+        {
+          "name": "Salwar / Churidar 3pcs",
+          "price": 299
+        },
+        {
+          "name": "Salwar Kurta Normal Work - 3pcs",
+          "price": 239
+        },
+        {
+          "name": "Salwar Kurta Pashmina and Other Heavy Work - 3pcs",
+          "price": 359
+        },
+        {
+          "name": "Saree ( Cotton / Synthetic / Light )",
+          "price": 199
+        },
+        {
+          "name": "Saree ( Embroidered / Heavy )",
+          "price": 349
+        },
+        {
+          "name": "Saree ( Silk / Chiffon / Georgette / Heavy )",
+          "price": 299
+        },
+        {
+          "name": "Saree Designer",
+          "price": 549
+        },
+        {
+          "name": "Saree Plain",
+          "price": 179
+        },
+        {
+          "name": "Shawl Pashmina",
+          "price": 699
+        },
+        {
+          "name": "Shawl Shahtoosh",
+          "price": 899
+        },
+        {
+          "name": "Shawl Woolen",
+          "price": 299
+        },
+        {
+          "name": "Shirt",
+          "price": 109
+        },
+        {
+          "name": "Shorts",
+          "price": 59
+        },
+        {
+          "name": "Shorts / Capri",
+          "price": 59
+        },
+        {
+          "name": "Shrug / Waist Coat",
+          "price": 119
+        },
+        {
+          "name": "Skirt",
+          "price": 129
+        },
+        {
+          "name": "Skirt - Pencil / Pleated / Other",
+          "price": 119
+        },
+        {
+          "name": "Skirt Long",
+          "price": 155
+        },
+        {
+          "name": "Socks Pair",
+          "price": 29
+        },
+        {
+          "name": "Specialty Clothing",
+          "price": 599
+        },
+        {
+          "name": "Stocking ( Pair ) - Regular",
+          "price": 69
+        },
+        {
+          "name": "Stole / Scarf",
+          "price": 69
+        },
+        {
+          "name": "Sweater / Cardigan - Full Sleeve",
+          "price": 199
+        },
+        {
+          "name": "Sweater / Cardigan - Sleeveless",
+          "price": 169
+        },
+        {
+          "name": "Sweatshirt / Jumper",
+          "price": 119
+        },
+        {
+          "name": "Swim suit bikini set",
+          "price": 119
+        },
+        {
+          "name": "Swim suit solid body suit",
+          "price": 179
+        },
+        {
+          "name": "T - shirt",
+          "price": 89
+        },
+        {
+          "name": "Thermals Set",
+          "price": 169
+        },
+        {
+          "name": "Thermals Single",
+          "price": 107
+        },
+        {
+          "name": "Top",
+          "price": 78
+        },
+        {
+          "name": "Track suit",
+          "price": 199
+        },
+        {
+          "name": "Western Formal Suit - 2 pcs ( Shirt, Coat, Pant )",
+          "price": 249
+        },
+        {
+          "name": "Wind Cheater / Rain Coat",
+          "price": 109
+        },
+        {
+          "name": "Women Night Robe Cotton",
+          "price": 119
+        },
+        {
+          "name": "Women Night Robe Satin",
+          "price": 159
+        },
+        {
+          "name": "Women's Shoulder Bag",
+          "price": 599
+        },
+        {
+          "name": "Women's Sling Bag",
+          "price": 399
+        }
+      ],
       "kids": [
-        {
-          "name": "Bag/Kids school bag",
-          "price": 199
-        },
-        {
-          "name": "Blanket Baby / Kids",
-          "price": 199
-        },
         {
           "name": "Blouse",
           "price": 69
@@ -255,11 +1610,7 @@ export const GHAZIABAD_PRICING = {
         },
         {
           "name": "Pyjama",
-          "price": 99
-        },
-        {
-          "name": "School Bag/Kids",
-          "price": 199
+          "price": 45
         },
         {
           "name": "Shirt",
@@ -308,1882 +1659,6 @@ export const GHAZIABAD_PRICING = {
         {
           "name": "Waist Coat",
           "price": 65
-        }
-      ],
-      "household": [
-        {
-          "name": "Bath Mat ( Large )",
-          "price": 89
-        },
-        {
-          "name": "Bath Mat ( Small )",
-          "price": 49
-        },
-        {
-          "name": "Bath Robe ( Big )",
-          "price": 89
-        },
-        {
-          "name": "Bath Robe ( Medium )",
-          "price": 69
-        },
-        {
-          "name": "Bath Robe ( Small )",
-          "price": 59
-        },
-        {
-          "name": "Bath Towel",
-          "price": 59
-        },
-        {
-          "name": "Bed Cover Double",
-          "price": 349
-        },
-        {
-          "name": "Bed Cover Single",
-          "price": 249
-        },
-        {
-          "name": "Bed Sheet Double",
-          "price": 199
-        },
-        {
-          "name": "Bed Sheet Single",
-          "price": 119
-        },
-        {
-          "name": "Blanket Double / Heavy",
-          "price": 499
-        },
-        {
-          "name": "Blanket Double / Premium Comforter",
-          "price": 499
-        },
-        {
-          "name": "Blanket Double / Woolen",
-          "price": 399
-        },
-        {
-          "name": "Blanket Double/Comforter",
-          "price": 399
-        },
-        {
-          "name": "Blanket Duvet ( Double )",
-          "price": 899
-        },
-        {
-          "name": "Blanket Duvet ( Single )",
-          "price": 699
-        },
-        {
-          "name": "Blanket Electric / Heated",
-          "price": 499
-        },
-        {
-          "name": "Blanket Single/ Comforter",
-          "price": 299
-        },
-        {
-          "name": "Curtain - Cotton [Per Panel]",
-          "price": 229
-        },
-        {
-          "name": "Curtain - Embroidery Work [Per Panel]",
-          "price": 269
-        },
-        {
-          "name": "Curtain - Lace [Per Panel]",
-          "price": 289
-        },
-        {
-          "name": "Curtain - With Lining [Per Panel]",
-          "price": 349
-        },
-        {
-          "name": "Curtain - Without Lining [Per Panel]",
-          "price": 239
-        },
-        {
-          "name": "Cushion",
-          "price": 109
-        },
-        {
-          "name": "Cushion Cover Embroidery ( Small / Medium / Large size )",
-          "price": 169
-        },
-        {
-          "name": "Cushion Cover Normal ( Large )",
-          "price": 119
-        },
-        {
-          "name": "Cushion Cover Normal ( Medium )",
-          "price": 89
-        },
-        {
-          "name": "Cushion Cover Normal ( Small )",
-          "price": 69
-        },
-        {
-          "name": "Face Towel",
-          "price": 39
-        },
-        {
-          "name": "Foot Mat ( 1ft * 2ft )",
-          "price": 59
-        },
-        {
-          "name": "Gamosa",
-          "price": 54
-        },
-        {
-          "name": "Hand Towel",
-          "price": 49
-        },
-        {
-          "name": "Handgloves",
-          "price": 99
-        },
-        {
-          "name": "Mosquito Net",
-          "price": 299
-        },
-        {
-          "name": "Oven Gloves ( Set )",
-          "price": 129
-        },
-        {
-          "name": "Pillow Cover - Cotton / Terry Cotton",
-          "price": 49
-        },
-        {
-          "name": "Pillow Cover - Embroidery",
-          "price": 99
-        },
-        {
-          "name": "Pillow Cover 2 pcs Set",
-          "price": 65
-        },
-        {
-          "name": "Pram",
-          "price": 399
-        },
-        {
-          "name": "Quilt ( Double )",
-          "price": 374
-        },
-        {
-          "name": "Quilt ( Single )",
-          "price": 389
-        },
-        {
-          "name": "Quilt Cover ( Double )",
-          "price": 499
-        },
-        {
-          "name": "Quilt Cover ( Single )",
-          "price": 249
-        },
-        {
-          "name": "Razai",
-          "price": 479
-        },
-        {
-          "name": "Sofa Back Cover",
-          "price": 99
-        },
-        {
-          "name": "Sofa cover - Embroidery work ( Single )",
-          "price": 479
-        },
-        {
-          "name": "Sofa cover - Lace/Sheet premium",
-          "price": 149
-        },
-        {
-          "name": "Sofa cover - Normal/Sheet",
-          "price": 99
-        },
-        {
-          "name": "Sofa Cover (Normal) - 3Sheet",
-          "price": 199
-        },
-        {
-          "name": "Sofa Cushion Cover",
-          "price": 49
-        },
-        {
-          "name": "Stuff Toy Big",
-          "price": 299
-        },
-        {
-          "name": "Stuff Toy Medium",
-          "price": 199
-        },
-        {
-          "name": "Stuff Toy Small",
-          "price": 119
-        },
-        {
-          "name": "Suit Case Big",
-          "price": 499
-        },
-        {
-          "name": "Suit Case Medium",
-          "price": 399
-        },
-        {
-          "name": "Suit Case Small",
-          "price": 249
-        },
-        {
-          "name": "Table Cloth Big",
-          "price": 149
-        },
-        {
-          "name": "Table Cloth Small",
-          "price": 89
-        },
-        {
-          "name": "Table Runner - Fancy",
-          "price": 179
-        },
-        {
-          "name": "Table Runner Embroidery",
-          "price": 229
-        },
-        {
-          "name": "Travel pillow with beads",
-          "price": 349
-        },
-        {
-          "name": "Travel pillow without beads",
-          "price": 299
-        }
-      ],
-      "men": [
-        {
-          "name": "Belt",
-          "price": 59
-        },
-        {
-          "name": "Belt Premium",
-          "price": 79
-        },
-        {
-          "name": "Blazer / Coat - Long",
-          "price": 399
-        },
-        {
-          "name": "Blazer / Coat - Long Premium",
-          "price": 519
-        },
-        {
-          "name": "Blazer / Coat - Short",
-          "price": 299
-        },
-        {
-          "name": "Blazer / Coat - Short Premium",
-          "price": 389
-        },
-        {
-          "name": "Boots leather",
-          "price": 599
-        },
-        {
-          "name": "Boots Leather Premium",
-          "price": 779
-        },
-        {
-          "name": "Cap ( Casual / Woolen )",
-          "price": 99
-        },
-        {
-          "name": "Cap ( Casual / Woolen ) Premium",
-          "price": 129
-        },
-        {
-          "name": "Combo - Shirt and Pant",
-          "price": 149
-        },
-        {
-          "name": "Combo - Shirt and Pant Premium",
-          "price": 199
-        },
-        {
-          "name": "Dhoti / Lungi ( Silk )",
-          "price": 119
-        },
-        {
-          "name": "Dhoti / Lungi ( Silk ) Premium",
-          "price": 159
-        },
-        {
-          "name": "Dhoti Heavy",
-          "price": 169
-        },
-        {
-          "name": "Dhoti Normal",
-          "price": 109
-        },
-        {
-          "name": "Formal and Casual Trousers / Pants",
-          "price": 109
-        },
-        {
-          "name": "Formal and Casual Trousers / Pants Premium",
-          "price": 139
-        },
-        {
-          "name": "Gloves ( Leather )",
-          "price": 369
-        },
-        {
-          "name": "Gloves ( Leather ) Premium",
-          "price": 479
-        },
-        {
-          "name": "Gloves ( Woolen )",
-          "price": 69
-        },
-        {
-          "name": "Handkerchief",
-          "price": 29
-        },
-        {
-          "name": "Hats",
-          "price": 129
-        },
-        {
-          "name": "Hats Premium",
-          "price": 169
-        },
-        {
-          "name": "Indo Western",
-          "price": 696
-        },
-        {
-          "name": "Indo Western Premium",
-          "price": 899
-        },
-        {
-          "name": "Jacket - Faux fur Long",
-          "price": 899
-        },
-        {
-          "name": "Jacket - Faux fur Short",
-          "price": 799
-        },
-        {
-          "name": "Jacket Leather",
-          "price": 799
-        },
-        {
-          "name": "Jacket Normal Long",
-          "price": 249
-        },
-        {
-          "name": "Jacket Normal Long Premium",
-          "price": 329
-        },
-        {
-          "name": "Jacket Normal Short",
-          "price": 299
-        },
-        {
-          "name": "Jacket Normal Short Premium",
-          "price": 389
-        },
-        {
-          "name": "Jacket Puffer Long",
-          "price": 399
-        },
-        {
-          "name": "Jacket Puffer Short",
-          "price": 299
-        },
-        {
-          "name": "Jacket Rexine",
-          "price": 299
-        },
-        {
-          "name": "Jeans",
-          "price": 139
-        },
-        {
-          "name": "Jeans Premium",
-          "price": 179
-        },
-        {
-          "name": "Joggers",
-          "price": 179
-        },
-        {
-          "name": "Kurta ( Cotton )",
-          "price": 159
-        },
-        {
-          "name": "Kurta ( Cotton ) Premium",
-          "price": 209
-        },
-        {
-          "name": "Kurta ( Silk )",
-          "price": 199
-        },
-        {
-          "name": "Kurta ( Silk ) Premium",
-          "price": 259
-        },
-        {
-          "name": "Kurta Heavy",
-          "price": 229
-        },
-        {
-          "name": "Kurta Payjama ( Heavy )",
-          "price": 349
-        },
-        {
-          "name": "Kurta Payjama ( Light )",
-          "price": 199
-        },
-        {
-          "name": "Kurta Payjama ( Light ) Premium",
-          "price": 259
-        },
-        {
-          "name": "Muffler ( Woolen / Pashmina )",
-          "price": 219
-        },
-        {
-          "name": "Muffler ( Woolen / Pashmina ) Premium",
-          "price": 289
-        },
-        {
-          "name": "Pagdi",
-          "price": 155
-        },
-        {
-          "name": "Pagdi Premium",
-          "price": 199
-        },
-        {
-          "name": "Parka Coat < Fur Inside > Long",
-          "price": 299
-        },
-        {
-          "name": "Parka Coat < Fur Inside > Short",
-          "price": 249
-        },
-        {
-          "name": "Pocket Square",
-          "price": 29
-        },
-        {
-          "name": "Pocket Square Premium",
-          "price": 39
-        },
-        {
-          "name": "Pyjama",
-          "price": 99
-        },
-        {
-          "name": "Pyjama Premium",
-          "price": 129
-        },
-        {
-          "name": "Safari Shirt & Pant",
-          "price": 249
-        },
-        {
-          "name": "Safari Shirt & Pant Premium",
-          "price": 329
-        },
-        {
-          "name": "Sando baniyan",
-          "price": 37
-        },
-        {
-          "name": "Shawl - Pashmina",
-          "price": 699
-        },
-        {
-          "name": "Shawl - Pashmina Premium",
-          "price": 909
-        },
-        {
-          "name": "Shawl - Toosh",
-          "price": 999
-        },
-        {
-          "name": "Shawl / Lohi",
-          "price": 199
-        },
-        {
-          "name": "Shawl / Lohi Premium",
-          "price": 259
-        },
-        {
-          "name": "Shawl / Naga",
-          "price": 299
-        },
-        {
-          "name": "Shawl / Naga Premium",
-          "price": 389
-        },
-        {
-          "name": "Sherwani",
-          "price": 399
-        },
-        {
-          "name": "Sherwani Premium",
-          "price": 519
-        },
-        {
-          "name": "Shirt",
-          "price": 109
-        },
-        {
-          "name": "Shirt & Dhoti ( Silk )",
-          "price": 179
-        },
-        {
-          "name": "Shirt & Dhoti ( Silk ) Premium",
-          "price": 229
-        },
-        {
-          "name": "Shirt Premium",
-          "price": 139
-        },
-        {
-          "name": "Shoes Leather / Suede / Nubuck",
-          "price": 549
-        },
-        {
-          "name": "Shoes Leather / Suede / Nubuck Premium",
-          "price": 719
-        },
-        {
-          "name": "Shoes Sports",
-          "price": 349
-        },
-        {
-          "name": "Shoes Sports Premium",
-          "price": 449
-        },
-        {
-          "name": "Shorts",
-          "price": 69
-        },
-        {
-          "name": "Slipper / Chappal",
-          "price": 99
-        },
-        {
-          "name": "Slipper / Chappal Premium",
-          "price": 149
-        },
-        {
-          "name": "Socks Pair",
-          "price": 49
-        },
-        {
-          "name": "Suit 2 Pc",
-          "price": 359
-        },
-        {
-          "name": "Suit 2 Pc Premium",
-          "price": 469
-        },
-        {
-          "name": "Suit 3 Pc",
-          "price": 449
-        },
-        {
-          "name": "Suit 3 Pc Premium",
-          "price": 589
-        },
-        {
-          "name": "Sweater / Cardigan - Full Sleeve",
-          "price": 199
-        },
-        {
-          "name": "Sweater / Cardigan - Full Sleeve Premium",
-          "price": 259
-        },
-        {
-          "name": "Sweater / Cardigan - Sleeveless",
-          "price": 169
-        },
-        {
-          "name": "Sweater / Cardigan - Sleeveless Premium",
-          "price": 219
-        },
-        {
-          "name": "Sweatshirt / Jumper",
-          "price": 199
-        },
-        {
-          "name": "Sweatshirt / Jumper Premium",
-          "price": 259
-        },
-        {
-          "name": "Swimming Trunks",
-          "price": 50
-        },
-        {
-          "name": "T - Shirt",
-          "price": 109
-        },
-        {
-          "name": "T - Shirt Premium",
-          "price": 139
-        },
-        {
-          "name": "Thermal",
-          "price": 99
-        },
-        {
-          "name": "Tie",
-          "price": 69
-        },
-        {
-          "name": "Tie Premium",
-          "price": 89
-        },
-        {
-          "name": "Track Pant",
-          "price": 95
-        },
-        {
-          "name": "Track Suit",
-          "price": 179
-        },
-        {
-          "name": "Track Suit Premium",
-          "price": 229
-        },
-        {
-          "name": "Trousers",
-          "price": 129
-        },
-        {
-          "name": "Trousers Premium",
-          "price": 169
-        },
-        {
-          "name": "Turban",
-          "price": 149
-        },
-        {
-          "name": "Turban Premium",
-          "price": 199
-        },
-        {
-          "name": "Vest",
-          "price": 129
-        },
-        {
-          "name": "Waist Coat",
-          "price": 149
-        },
-        {
-          "name": "Waist Coat Premium",
-          "price": 199
-        },
-        {
-          "name": "Wallet",
-          "price": 249
-        },
-        {
-          "name": "Wallet Premium",
-          "price": 329
-        },
-        {
-          "name": "Wedding Sherwani Top Normal",
-          "price": 599
-        },
-        {
-          "name": "Wedding Sherwani Top: Medium work",
-          "price": 799
-        },
-        {
-          "name": "Wedding Suit ( 3 pcs )",
-          "price": 899
-        },
-        {
-          "name": "Wedding Suit Designer ( 3 pcs )",
-          "price": 1199
-        },
-        {
-          "name": "Wedding Tuxedo ( 3 pcs )",
-          "price": 799
-        },
-        {
-          "name": "Wedding Tuxedo Designer ( 3 pcs )",
-          "price": 999
-        },
-        {
-          "name": "Wind Cheater / Rain Jacket",
-          "price": 107
-        }
-      ],
-      "bags": [
-        {
-          "name": "Backpack Large",
-          "price": 499
-        },
-        {
-          "name": "Backpack Medium",
-          "price": 349
-        },
-        {
-          "name": "Backpack Small",
-          "price": 299
-        },
-        {
-          "name": "Bag",
-          "price": 550
-        },
-        {
-          "name": "Handbag Large",
-          "price": 599
-        },
-        {
-          "name": "Handbag Medium",
-          "price": 499
-        },
-        {
-          "name": "Handbag Small",
-          "price": 399
-        },
-        {
-          "name": "Laptop Bag",
-          "price": 399
-        },
-        {
-          "name": "Purse/Clutch",
-          "price": 249
-        },
-        {
-          "name": "Suitcase Cabin",
-          "price": 499
-        },
-        {
-          "name": "Suitcase Large",
-          "price": 699
-        },
-        {
-          "name": "Suitcase Medium",
-          "price": 599
-        },
-        {
-          "name": "Travel/Duffel Large",
-          "price": 499
-        },
-        {
-          "name": "Travel/Duffel Small",
-          "price": 399
-        },
-        {
-          "name": "Women's Shoulder Bag",
-          "price": 599
-        },
-        {
-          "name": "Women's Sling Bag",
-          "price": 399
-        }
-      ],
-      "leather-bags": [
-        {
-          "name": "Leather Bag Large",
-          "price": 849
-        },
-        {
-          "name": "Leather Bag Medium",
-          "price": 599
-        },
-        {
-          "name": "Leather Bag Small",
-          "price": 449
-        }
-      ],
-      "luxury": [
-        {
-          "name": "Bed Cover Double / King Premium",
-          "price": 399
-        },
-        {
-          "name": "Bed Cover Single Premium",
-          "price": 279
-        },
-        {
-          "name": "Bed Sheet Double / King Premium",
-          "price": 229
-        },
-        {
-          "name": "Bed Sheet Single Premium",
-          "price": 139
-        },
-        {
-          "name": "Blanket Double / Comforter Premium",
-          "price": 499
-        },
-        {
-          "name": "Blanket Single Premium",
-          "price": 399
-        },
-        {
-          "name": "Blouse",
-          "price": 199
-        },
-        {
-          "name": "Blouse / Top",
-          "price": 299
-        },
-        {
-          "name": "Bridal Lehenga",
-          "price": 1200
-        },
-        {
-          "name": "Choli + Lehenga",
-          "price": 799
-        },
-        {
-          "name": "Choli + Lehenga + Dupatta",
-          "price": 999
-        },
-        {
-          "name": "Coat",
-          "price": 649
-        },
-        {
-          "name": "Coat - Short",
-          "price": 499
-        },
-        {
-          "name": "Curtain - With Lining [Per Panel] Premium",
-          "price": 399
-        },
-        {
-          "name": "Curtain - Without Lining [Per Panel] Premium",
-          "price": 269
-        },
-        {
-          "name": "Cushion Cover Big Premium",
-          "price": 139
-        },
-        {
-          "name": "Cushion Cover Small Premium",
-          "price": 79
-        },
-        {
-          "name": "Dress",
-          "price": 599
-        },
-        {
-          "name": "Dupatta",
-          "price": 189
-        },
-        {
-          "name": "Dupatta Designer",
-          "price": 249
-        },
-        {
-          "name": "Jacket - Short ( including leather ) (Men)",
-          "price": 899
-        },
-        {
-          "name": "Jacket - Short ( including leather ) (Women)",
-          "price": 499
-        },
-        {
-          "name": "Kameez / Kurta (Men)",
-          "price": 199
-        },
-        {
-          "name": "Kameez / Kurta (Women)",
-          "price": 349
-        },
-        {
-          "name": "Kurta + Pants / Salwar / Churidar",
-          "price": 425
-        },
-        {
-          "name": "Kurta + Pants / Salwar / Churidar + Dupatta",
-          "price": 599
-        },
-        {
-          "name": "Ladies Suit 2 Pc",
-          "price": 399
-        },
-        {
-          "name": "Ladies Suit 3 Pc",
-          "price": 449
-        },
-        {
-          "name": "Lehenga / Flared Skirt",
-          "price": 699
-        },
-        {
-          "name": "Luxury Bridal Lehenga – Heavy Embroidery / Zari / Sequin (Includes Luxury Packaging)",
-          "price": 1700
-        },
-        {
-          "name": "Overcoat (Men)",
-          "price": 449
-        },
-        {
-          "name": "Overcoat (Women)",
-          "price": 539
-        },
-        {
-          "name": "Pyjama / Pants / Salwar / Churidar",
-          "price": 129
-        },
-        {
-          "name": "Quilt Cover ( Double ) Premium",
-          "price": 399
-        },
-        {
-          "name": "Quilt Cover ( Single ) Premium",
-          "price": 279
-        },
-        {
-          "name": "Quilt Double Premium",
-          "price": 599
-        },
-        {
-          "name": "Quilt Single Premium",
-          "price": 499
-        },
-        {
-          "name": "Saree ( Embroidered / Heavy )",
-          "price": 599
-        },
-        {
-          "name": "Shawl - Toosh",
-          "price": 999
-        },
-        {
-          "name": "Sherwani / Achkan (Women)",
-          "price": 1199
-        },
-        {
-          "name": "Shirt (Women)",
-          "price": 179
-        },
-        {
-          "name": "Suit 2 Pc",
-          "price": 899
-        },
-        {
-          "name": "Suit 3 Pc",
-          "price": 1099
-        },
-        {
-          "name": "Sweater / Cardigan - Full Sleeve (Women)",
-          "price": 479
-        },
-        {
-          "name": "Sweater / Cardigan - Sleeveless (Women)",
-          "price": 419
-        },
-        {
-          "name": "Wedding Sherwani Set – Top: Sherwani | Bottom: Pajama",
-          "price": 999
-        },
-        {
-          "name": "Wedding Sherwani Set Normal – Top: Sherwani | Bottom: Pajama",
-          "price": 799
-        },
-        {
-          "name": "Wedding Suit ( 3 pcs )",
-          "price": 899
-        },
-        {
-          "name": "Wedding Suit Designer ( 3 pcs )",
-          "price": 1199
-        },
-        {
-          "name": "Wedding Tuxedo ( 3 pcs )",
-          "price": 799
-        },
-        {
-          "name": "Wedding Tuxedo Designer ( 3 pcs )",
-          "price": 899
-        }
-      ],
-      "women": [
-        {
-          "name": "Belt",
-          "price": 59
-        },
-        {
-          "name": "Belt Premium",
-          "price": 79
-        },
-        {
-          "name": "Blouse",
-          "price": 79
-        },
-        {
-          "name": "Blouse Designer",
-          "price": 159
-        },
-        {
-          "name": "Blouse Heavy Work",
-          "price": 129
-        },
-        {
-          "name": "Blouse Normal",
-          "price": 99
-        },
-        {
-          "name": "Blouse Premium",
-          "price": 129
-        },
-        {
-          "name": "Boot",
-          "price": 399
-        },
-        {
-          "name": "Boot Premium",
-          "price": 519
-        },
-        {
-          "name": "Cap ( Casual / Woolen )",
-          "price": 99
-        },
-        {
-          "name": "Cap ( Casual / Woolen ) Premium",
-          "price": 129
-        },
-        {
-          "name": "Caps Woolen",
-          "price": 129
-        },
-        {
-          "name": "Caps Woolen Premium",
-          "price": 169
-        },
-        {
-          "name": "Chadar",
-          "price": 199
-        },
-        {
-          "name": "Chadar Muga and Pator",
-          "price": 239
-        },
-        {
-          "name": "Chadar Muga and Pator Premium",
-          "price": 309
-        },
-        {
-          "name": "Chadar Premium",
-          "price": 259
-        },
-        {
-          "name": "Choli",
-          "price": 299
-        },
-        {
-          "name": "Choli + Lehenga + Dupatta",
-          "price": 699
-        },
-        {
-          "name": "Choli + Lehenga + Dupatta Premium",
-          "price": 909
-        },
-        {
-          "name": "Choli Premium",
-          "price": 389
-        },
-        {
-          "name": "Coat - Long",
-          "price": 229
-        },
-        {
-          "name": "Coat - Long Premium",
-          "price": 299
-        },
-        {
-          "name": "Coat - Short",
-          "price": 179
-        },
-        {
-          "name": "Coat - Short Premium",
-          "price": 229
-        },
-        {
-          "name": "Designer Choli + Lehenga + Duppatta",
-          "price": 1499
-        },
-        {
-          "name": "Designer Kurta",
-          "price": 299
-        },
-        {
-          "name": "Designer Lehenga / ghagra",
-          "price": 399
-        },
-        {
-          "name": "Dhara",
-          "price": 359
-        },
-        {
-          "name": "Dress",
-          "price": 149
-        },
-        {
-          "name": "Dress ( Cotton )",
-          "price": 219
-        },
-        {
-          "name": "Dress ( Cotton ) Premium",
-          "price": 289
-        },
-        {
-          "name": "Dress ( Heavy )",
-          "price": 449
-        },
-        {
-          "name": "Dress / Frock / Jumpsuit Long",
-          "price": 189
-        },
-        {
-          "name": "Dress / Frock / Jumpsuit Long Premium",
-          "price": 249
-        },
-        {
-          "name": "Dress / Frock / Jumpsuit Short",
-          "price": 149
-        },
-        {
-          "name": "Dress / Frock / Jumpsuit Short Premium",
-          "price": 199
-        },
-        {
-          "name": "Dress Indo western",
-          "price": 699
-        },
-        {
-          "name": "Dress Indo western Premium",
-          "price": 909
-        },
-        {
-          "name": "Dress Premium",
-          "price": 199
-        },
-        {
-          "name": "Dungaree Long",
-          "price": 239
-        },
-        {
-          "name": "Dungaree Long Premium",
-          "price": 309
-        },
-        {
-          "name": "Dungaree Short",
-          "price": 169
-        },
-        {
-          "name": "Dungaree Short Premium",
-          "price": 219
-        },
-        {
-          "name": "Dupatta",
-          "price": 99
-        },
-        {
-          "name": "Dupatta Heavy Work",
-          "price": 149
-        },
-        {
-          "name": "Dupatta Premium",
-          "price": 129
-        },
-        {
-          "name": "Formal And Semi Formal Trouser",
-          "price": 159
-        },
-        {
-          "name": "Formal And Semi Formal Trouser Premium",
-          "price": 209
-        },
-        {
-          "name": "Formal Gown Long Heavy work",
-          "price": 359
-        },
-        {
-          "name": "Formal Gown Long Normal",
-          "price": 239
-        },
-        {
-          "name": "Formal Gown Short Heavy Work",
-          "price": 299
-        },
-        {
-          "name": "Formal Gown Short Normal",
-          "price": 179
-        },
-        {
-          "name": "Garo Dakmanda Heavy",
-          "price": 275
-        },
-        {
-          "name": "Garo Dakmanda Normal",
-          "price": 191
-        },
-        {
-          "name": "Ghagra 3pc( n )",
-          "price": 699
-        },
-        {
-          "name": "Ghagra 3pc( n ) Premium",
-          "price": 909
-        },
-        {
-          "name": "Ghagra Heavy 3pcs( d )",
-          "price": 899
-        },
-        {
-          "name": "Gloves ( Leather )",
-          "price": 369
-        },
-        {
-          "name": "Gloves ( Leather ) Premium",
-          "price": 479
-        },
-        {
-          "name": "Gloves Woolen",
-          "price": 69
-        },
-        {
-          "name": "Handkerchief",
-          "price": 29
-        },
-        {
-          "name": "Hats",
-          "price": 99
-        },
-        {
-          "name": "Hats Premium",
-          "price": 129
-        },
-        {
-          "name": "Innerwear / Undergarments",
-          "price": 49
-        },
-        {
-          "name": "Jacket - Faux fur Long",
-          "price": 399
-        },
-        {
-          "name": "Jacket - Faux fur Short",
-          "price": 299
-        },
-        {
-          "name": "Jacket Leather",
-          "price": 799
-        },
-        {
-          "name": "Jacket Normal Long",
-          "price": 299
-        },
-        {
-          "name": "Jacket Normal Long Premium",
-          "price": 389
-        },
-        {
-          "name": "Jacket Normal Short",
-          "price": 199
-        },
-        {
-          "name": "Jacket Normal Short Premium",
-          "price": 259
-        },
-        {
-          "name": "Jacket Puffer Long",
-          "price": 399
-        },
-        {
-          "name": "Jacket Puffer Short",
-          "price": 299
-        },
-        {
-          "name": "Jacket Rexine",
-          "price": 239
-        },
-        {
-          "name": "Jainkyrshah",
-          "price": 179
-        },
-        {
-          "name": "Jainsem",
-          "price": 359
-        },
-        {
-          "name": "Jeans",
-          "price": 149
-        },
-        {
-          "name": "Jeans Premium",
-          "price": 199
-        },
-        {
-          "name": "Jeggings",
-          "price": 129
-        },
-        {
-          "name": "Jeggings Premium",
-          "price": 169
-        },
-        {
-          "name": "Kameez / Kurta",
-          "price": 119
-        },
-        {
-          "name": "Kameez / Kurta Premium",
-          "price": 159
-        },
-        {
-          "name": "Kameez / Kurti Cotton",
-          "price": 139
-        },
-        {
-          "name": "Kameez / Kurti Cotton Premium",
-          "price": 179
-        },
-        {
-          "name": "Kesa Pator Chaddar",
-          "price": 109
-        },
-        {
-          "name": "Kesa Pator Chaddar Premium",
-          "price": 139
-        },
-        {
-          "name": "Kesa Pator Mekhela",
-          "price": 299
-        },
-        {
-          "name": "Kesa Pator Mekhela Chaddar 3pcs",
-          "price": 399
-        },
-        {
-          "name": "Kesa Pator Mekhela Chaddar 3pcs Premium",
-          "price": 519
-        },
-        {
-          "name": "Kesa Pator Mekhela Premium",
-          "price": 389
-        },
-        {
-          "name": "Khasi Dhara Munga",
-          "price": 359
-        },
-        {
-          "name": "Khasi Dhara Munga Premium",
-          "price": 469
-        },
-        {
-          "name": "Khasi Jainsem Heavy",
-          "price": 299
-        },
-        {
-          "name": "Khasi Jainsem Light",
-          "price": 249
-        },
-        {
-          "name": "Kurta + Pants / Salwar / Churidar Normal work",
-          "price": 299
-        },
-        {
-          "name": "Kurta + Pants / Salwar / Churidar Normal work Premium",
-          "price": 389
-        },
-        {
-          "name": "Kurta Normal",
-          "price": 199
-        },
-        {
-          "name": "Kurta Normal Premium",
-          "price": 259
-        },
-        {
-          "name": "Ladies Suit 2pcs",
-          "price": 299
-        },
-        {
-          "name": "Ladies Suit 2pcs Premium",
-          "price": 389
-        },
-        {
-          "name": "Ladies Suit 3pcs",
-          "price": 349
-        },
-        {
-          "name": "Ladies Suit 3pcs Premium",
-          "price": 449
-        },
-        {
-          "name": "Lehenga / Flared Skirt",
-          "price": 359
-        },
-        {
-          "name": "Lehenga / Flared Skirt Premium",
-          "price": 469
-        },
-        {
-          "name": "Lehenga / Ghagra",
-          "price": 399
-        },
-        {
-          "name": "Lehenga / Ghagra Premium",
-          "price": 519
-        },
-        {
-          "name": "Lehenga Designer",
-          "price": 719
-        },
-        {
-          "name": "Lehenga Heavy Work",
-          "price": 479
-        },
-        {
-          "name": "Lehenga Medium Work",
-          "price": 419
-        },
-        {
-          "name": "Lehenga Normal Work",
-          "price": 359
-        },
-        {
-          "name": "Manipuri / Mizo / Naga ( Wrap around Skirt ) Heavy",
-          "price": 359
-        },
-        {
-          "name": "Manipuri / Mizo / Naga ( Wrap around Skirt ) Normal",
-          "price": 239
-        },
-        {
-          "name": "Mekhela Chaddar 3pcs",
-          "price": 399
-        },
-        {
-          "name": "Mekhela Chaddar 3pcs Premium",
-          "price": 519
-        },
-        {
-          "name": "Mekhela Muga and Pator",
-          "price": 199
-        },
-        {
-          "name": "Mekhela Muga and Pator Premium",
-          "price": 259
-        },
-        {
-          "name": "Mekhela Normal",
-          "price": 179
-        },
-        {
-          "name": "Mekhela Normal Premium",
-          "price": 229
-        },
-        {
-          "name": "Muffler Pashmina",
-          "price": 219
-        },
-        {
-          "name": "Muffler Pashmina Premium",
-          "price": 289
-        },
-        {
-          "name": "Muffler Woolen",
-          "price": 149
-        },
-        {
-          "name": "Muffler Woolen Premium",
-          "price": 199
-        },
-        {
-          "name": "Muga Chaddar",
-          "price": 109
-        },
-        {
-          "name": "Muga Chaddar Premium",
-          "price": 139
-        },
-        {
-          "name": "Muga Mekhela",
-          "price": 299
-        },
-        {
-          "name": "Muga Mekhela Chaddar 3pcs",
-          "price": 399
-        },
-        {
-          "name": "Muga Mekhela Chaddar 3pcs Premium",
-          "price": 519
-        },
-        {
-          "name": "Muga Mekhela Premium",
-          "price": 389
-        },
-        {
-          "name": "Night Dress",
-          "price": 95
-        },
-        {
-          "name": "Night Dress Premium",
-          "price": 129
-        },
-        {
-          "name": "Palazo Pant",
-          "price": 139
-        },
-        {
-          "name": "Palazo Pant Premium",
-          "price": 179
-        },
-        {
-          "name": "Parka Coat Long",
-          "price": 329
-        },
-        {
-          "name": "Parka Coat Long Premium",
-          "price": 429
-        },
-        {
-          "name": "Parka Coat Short",
-          "price": 279
-        },
-        {
-          "name": "Parka Coat Short Premium",
-          "price": 359
-        },
-        {
-          "name": "Pator Chaddar",
-          "price": 109
-        },
-        {
-          "name": "Pator Chaddar Premium",
-          "price": 139
-        },
-        {
-          "name": "Pator Mekhela",
-          "price": 299
-        },
-        {
-          "name": "Pator Mekhela Chaddar 3pcs",
-          "price": 399
-        },
-        {
-          "name": "Pator Mekhela Chaddar 3pcs Premium",
-          "price": 519
-        },
-        {
-          "name": "Pator Mekhela Premium",
-          "price": 389
-        },
-        {
-          "name": "Peticoat Cotton",
-          "price": 79
-        },
-        {
-          "name": "Peticoat Woolen",
-          "price": 119
-        },
-        {
-          "name": "Plazzo / Sharara Heavy Work",
-          "price": 119
-        },
-        {
-          "name": "Plazzo / Sharara Normal",
-          "price": 95
-        },
-        {
-          "name": "Purse",
-          "price": 199
-        },
-        {
-          "name": "Purse Premium",
-          "price": 259
-        },
-        {
-          "name": "Pyjama / Pants / Salwar / Churidar / Palazo Pants",
-          "price": 99
-        },
-        {
-          "name": "Pyjama / Pants / Salwar / Churidar / Palazo Pants Premium",
-          "price": 129
-        },
-        {
-          "name": "Salwar / Churidar 3pcs",
-          "price": 299
-        },
-        {
-          "name": "Salwar / Churidar 3pcs Premium",
-          "price": 389
-        },
-        {
-          "name": "Salwar Kurta Normal Work - 2pcs",
-          "price": 239
-        },
-        {
-          "name": "Salwar Kurta Normal Work - 2pcs Premium",
-          "price": 309
-        },
-        {
-          "name": "Salwar Kurta Pashmina and Other Heavy Work - 3pcs",
-          "price": 359
-        },
-        {
-          "name": "Saree ( Cotton / Synthetic / Light )",
-          "price": 199
-        },
-        {
-          "name": "Saree ( Cotton / Synthetic / Light ) Premium",
-          "price": 259
-        },
-        {
-          "name": "Saree ( Embroidered / Heavy )",
-          "price": 349
-        },
-        {
-          "name": "Saree ( Silk / Chiffon / Georgette )",
-          "price": 299
-        },
-        {
-          "name": "Saree Designer",
-          "price": 549
-        },
-        {
-          "name": "Saree Plain",
-          "price": 179
-        },
-        {
-          "name": "Saree Plain Premium",
-          "price": 229
-        },
-        {
-          "name": "Shawl Pashmina",
-          "price": 699
-        },
-        {
-          "name": "Shawl Pashmina Premium",
-          "price": 909
-        },
-        {
-          "name": "Shawl Shahtoosh",
-          "price": 899
-        },
-        {
-          "name": "Shawl Woolen",
-          "price": 299
-        },
-        {
-          "name": "Shawl Woolen Premium",
-          "price": 389
-        },
-        {
-          "name": "Shirt",
-          "price": 109
-        },
-        {
-          "name": "Shirt Premium",
-          "price": 139
-        },
-        {
-          "name": "Shorts",
-          "price": 59
-        },
-        {
-          "name": "Shorts / Capri",
-          "price": 59
-        },
-        {
-          "name": "Shorts / Capri Premium",
-          "price": 79
-        },
-        {
-          "name": "Shorts Premium",
-          "price": 79
-        },
-        {
-          "name": "Shrug / Waist Coat",
-          "price": 119
-        },
-        {
-          "name": "Shrug / Waist Coat Premium",
-          "price": 159
-        },
-        {
-          "name": "Skirt",
-          "price": 129
-        },
-        {
-          "name": "Skirt - Pencil / Pleated / Other",
-          "price": 119
-        },
-        {
-          "name": "Skirt - Pencil / Pleated / Other Premium",
-          "price": 159
-        },
-        {
-          "name": "Skirt Long",
-          "price": 155
-        },
-        {
-          "name": "Skirt Long Premium",
-          "price": 199
-        },
-        {
-          "name": "Skirt Premium",
-          "price": 169
-        },
-        {
-          "name": "Socks Pair",
-          "price": 29
-        },
-        {
-          "name": "Specialty Clothing",
-          "price": 599
-        },
-        {
-          "name": "Stocking ( Pair ) - Regular",
-          "price": 69
-        },
-        {
-          "name": "Stole / Scarf",
-          "price": 69
-        },
-        {
-          "name": "Stole / Scarf Premium",
-          "price": 89
-        },
-        {
-          "name": "Sweater / Cardigan - Full Sleeve",
-          "price": 199
-        },
-        {
-          "name": "Sweater / Cardigan - Full Sleeve Premium",
-          "price": 259
-        },
-        {
-          "name": "Sweater / Cardigan - Sleeveless",
-          "price": 169
-        },
-        {
-          "name": "Sweater / Cardigan - Sleeveless Premium",
-          "price": 219
-        },
-        {
-          "name": "Sweatshirt / Jumper",
-          "price": 119
-        },
-        {
-          "name": "Sweatshirt / Jumper Premium",
-          "price": 159
-        },
-        {
-          "name": "Swim suit bikini set",
-          "price": 119
-        },
-        {
-          "name": "Swim suit bikini set Premium",
-          "price": 159
-        },
-        {
-          "name": "Swim suit solid body suit",
-          "price": 179
-        },
-        {
-          "name": "Swim suit solid body suit Premium",
-          "price": 229
-        },
-        {
-          "name": "T - shirt",
-          "price": 89
-        },
-        {
-          "name": "T - Shirt Premium",
-          "price": 119
-        },
-        {
-          "name": "Thermals Set",
-          "price": 169
-        },
-        {
-          "name": "Thermals Set Premium",
-          "price": 219
-        },
-        {
-          "name": "Thermals Single",
-          "price": 107
-        },
-        {
-          "name": "Thermals Single Premium",
-          "price": 139
-        },
-        {
-          "name": "Top",
-          "price": 78
-        },
-        {
-          "name": "Top Premium",
-          "price": 99
-        },
-        {
-          "name": "Track suit",
-          "price": 199
-        },
-        {
-          "name": "Track Suit Premium",
-          "price": 259
-        },
-        {
-          "name": "Western Formal Suit - 2 pcs ( Shirt, Coat, Pant )",
-          "price": 249
-        },
-        {
-          "name": "Western Formal Suit - 2 pcs ( Shirt, Coat, Pant ) Premium",
-          "price": 329
-        },
-        {
-          "name": "Wind Cheater / Rain Coat",
-          "price": 109
-        },
-        {
-          "name": "Wind Cheater / Rain Coat Premium",
-          "price": 139
-        },
-        {
-          "name": "Women Night Robe Cotton",
-          "price": 119
-        },
-        {
-          "name": "Women Night Robe Cotton Premium",
-          "price": 159
-        },
-        {
-          "name": "Women Night Robe Satin",
-          "price": 159
-        },
-        {
-          "name": "Women Night Robe Satin Premium",
-          "price": 209
-        },
-        {
-          "name": "Women’s Heels – Standard Cleaning",
-          "price": 199
-        },
-        {
-          "name": "Women’s Heels – Premium / Designer",
-          "price": 239
-        },
-        {
-          "name": "Women’s Heels – Delicate / Embellished",
-          "price": 299
         }
       ]
     },
@@ -2814,246 +2289,10 @@ export const GHAZIABAD_PRICING = {
         }
       ]
     },
-    "toy-cleaning": {
-      "soft-toys": [
-        {
-          "name": "Extra Large Soft Toy (37–48\")",
-          "price": 299
-        },
-        {
-          "name": "Jumbo Soft Toy (48\"+)",
-          "price": 399
-        },
-        {
-          "name": "Large Soft Toy (25–36\")",
-          "price": 199
-        },
-        {
-          "name": "Medium Soft Toy (13–24\")",
-          "price": 129
-        },
-        {
-          "name": "Small Soft Toy (up to 12\")",
-          "price": 79
-        }
-      ],
-      "teddy-bears": [
-        {
-          "name": "Extra Large Teddy",
-          "price": 299
-        },
-        {
-          "name": "Large Teddy",
-          "price": 199
-        },
-        {
-          "name": "Medium Teddy",
-          "price": 129
-        },
-        {
-          "name": "Small Teddy",
-          "price": 79
-        }
-      ],
-      "plush-toys": [
-        {
-          "name": "Large Plush / Stuffed Animal",
-          "price": 199
-        },
-        {
-          "name": "Medium Plush / Stuffed Animal",
-          "price": 129
-        },
-        {
-          "name": "Small Plush / Stuffed Animal",
-          "price": 79
-        }
-      ],
-      "dolls": [
-        {
-          "name": "Large Doll",
-          "price": 199
-        },
-        {
-          "name": "Medium Doll",
-          "price": 149
-        },
-        {
-          "name": "Small Stuffed Doll",
-          "price": 99
-        }
-      ],
-      "fiber-plastic-toys": [
-        {
-          "name": "Character Toy — Spider-Man, Batman etc. (₹79–₹99)",
-          "price": 89
-        },
-        {
-          "name": "Large Character Toy",
-          "price": 149
-        },
-        {
-          "name": "Large Toy",
-          "price": 119
-        },
-        {
-          "name": "Medium Toy",
-          "price": 79
-        },
-        {
-          "name": "Small Toy",
-          "price": 49
-        }
-      ],
-      "action-figures": [
-        {
-          "name": "Large Action Figure",
-          "price": 119
-        },
-        {
-          "name": "Medium Action Figure",
-          "price": 79
-        },
-        {
-          "name": "Small Action Figure",
-          "price": 49
-        }
-      ],
-      "baby-toys": [
-        {
-          "name": "Large Baby Toy",
-          "price": 119
-        },
-        {
-          "name": "Medium Baby Toy",
-          "price": 79
-        },
-        {
-          "name": "Small Baby Toy",
-          "price": 49
-        }
-      ],
-      "ride-on-toys": [
-        {
-          "name": "Large Ride-on Toy",
-          "price": 249
-        },
-        {
-          "name": "Small Ride-on Toy",
-          "price": 149
-        }
-      ],
-      "toy-special": [
-        {
-          "name": "Electronic / Battery Toy",
-          "price": 99
-        },
-        {
-          "name": "Heavily Soiled Toy (surcharge)",
-          "price": 50
-        },
-        {
-          "name": "Musical / Sound Toy",
-          "price": 99
-        },
-        {
-          "name": "Very Delicate / Special Handling (On Inspection)",
-          "price": 0
-        }
-      ]
-    },
-    "divine-textile": {
-      "divine-textiles": [
-        {
-          "name": "2-Piece Vastra Set",
-          "price": 99
-        },
-        {
-          "name": "3–4 Piece Vastra Set",
-          "price": 149
-        },
-        {
-          "name": "Decorative / Jhanki Cloth",
-          "price": 149
-        },
-        {
-          "name": "Heavy / Designer Poshak Set",
-          "price": 199
-        },
-        {
-          "name": "Large Idol Vastra",
-          "price": 99
-        },
-        {
-          "name": "Large Poshak Set",
-          "price": 149
-        },
-        {
-          "name": "Mandir Cloth (₹59–₹99)",
-          "price": 79
-        },
-        {
-          "name": "Mata Rani Chunni – Designer / Embroidered",
-          "price": 99
-        },
-        {
-          "name": "Mata Rani Chunni – Regular",
-          "price": 79
-        },
-        {
-          "name": "Medium Idol Vastra",
-          "price": 79
-        },
-        {
-          "name": "Medium Poshak Set",
-          "price": 99
-        },
-        {
-          "name": "Single Decorative Vastra",
-          "price": 59
-        },
-        {
-          "name": "Small Idol Vastra",
-          "price": 59
-        },
-        {
-          "name": "Small Poshak Set",
-          "price": 79
-        }
-      ]
-    },
-    "carpet-cleaning": {
-      "carpet": [
-        {
-          "name": "Carpet Cleaning – Normal (per sq. ft.)",
-          "price": 20
-        },
-        {
-          "name": "Carpet Cleaning – Heavy (per sq. ft.)",
-          "price": 25
-        }
-      ]
-    },
-    "sofa-cleaning": {
-      "sofa": [
-        {
-          "name": "Sofa Sheet Cleaning (per sheet) — was ₹200 · 10% off",
-          "price": 180
-        },
-        {
-          "name": "Sofa Seat Cleaning (per seat)",
-          "price": 270
-        },
-        {
-          "name": "Sofa Cushion Cleaning (per cushion)",
-          "price": 40
-        },
-        {
-          "name": "Center Table Cleaning (per table)",
-          "price": 150
-        }
-      ]
-    }
+    "toy-cleaning": {},
+    "divine-textile": {},
+    "carpet-cleaning": {},
+    "sofa-cleaning": {}
   },
   "addons": {
     "dry-clean": [

@@ -15,7 +15,7 @@ import {
   FESTIVE_FIRST3_MAX_ORDERS,
   FESTIVE_FIRST3_PERCENT_OFF,
 } from "./utils/festiveCampaign";
-import { GOOGLE_RATING, GOOGLE_REVIEWS_SCHEMA, GOOGLE_REVIEWS_URL, GOOGLE_BUSINESS_NAME } from "./data/googleReviews";
+import { GOOGLE_REVIEWS_SCHEMA, GOOGLE_REVIEWS_URL, GOOGLE_BUSINESS_NAME } from "./data/googleReviews";
 
 export const SITE_URL = process.env.REACT_APP_SITE_URL || SITE_CANONICAL_ORIGIN;
 export const SITE_OG_IMAGE = `${SITE_URL}${DEFAULT_OG_IMAGE_PATH}`;
@@ -228,13 +228,6 @@ export function getLocalBusinessJsonLd() {
       priceCurrency: "INR",
       availability: "https://schema.org/InStock",
     })),
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: String(GOOGLE_RATING.value),
-      reviewCount: String(GOOGLE_RATING.count),
-      bestRating: "5",
-      worstRating: "1",
-    },
     review: GOOGLE_REVIEWS_SCHEMA.map((item) => ({
       "@type": "Review",
       author: { "@type": "Person", name: item.author },
@@ -372,13 +365,6 @@ export function getGoogleReviewsJsonLd() {
     "@type": "LocalBusiness",
     name: GOOGLE_BUSINESS_NAME,
     url: GOOGLE_REVIEWS_URL,
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: String(GOOGLE_RATING.value),
-      reviewCount: String(GOOGLE_REVIEWS_SCHEMA.length),
-      bestRating: "5",
-      worstRating: "1",
-    },
     review: GOOGLE_REVIEWS_SCHEMA.map((item) => ({
       "@type": "Review",
       author: { "@type": "Person", name: item.author },

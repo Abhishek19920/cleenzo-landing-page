@@ -81,17 +81,6 @@ function PersonalHeroBanner() {
             <p className="personal-hero-credit-note">{hero.creditNote}</p>
           ) : null}
 
-          <div className="personal-hero-features">
-            {FEATURES.map((item) => (
-              <div key={item.label} className="personal-hero-feature">
-                <span className="personal-hero-feature-icon" aria-hidden="true">
-                  {item.icon}
-                </span>
-                <span className="personal-hero-feature-label">{item.label}</span>
-              </div>
-            ))}
-          </div>
-
           <div className="personal-hero-ctas">
             <button type="button" className="personal-hero-btn-primary" onClick={openSchedulePickup}>
               Book free pickup
@@ -105,6 +94,17 @@ function PersonalHeroBanner() {
                 Call {PHONE_DISPLAY}
               </a>
             )}
+          </div>
+
+          <div className="personal-hero-features">
+            {FEATURES.map((item) => (
+              <div key={item.label} className="personal-hero-feature">
+                <span className="personal-hero-feature-icon" aria-hidden="true">
+                  {item.icon}
+                </span>
+                <span className="personal-hero-feature-label">{item.label}</span>
+              </div>
+            ))}
           </div>
 
           <div className="personal-hero-trust">

@@ -18,10 +18,13 @@ function CommercialEnquiryForm() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState("");
 
   const update = (field, value) => {
     setForm((prev) => ({ ...prev, [field]: value }));
     setError("");
+    setWhatsappUrl("");
+    setSuccess(false);
   };
 
   const handleSubmit = async (e) => {
@@ -29,10 +32,9 @@ function CommercialEnquiryForm() {
 
     if (
       !form.business_name.trim() ||
-      !form.contact_person.trim() ||
       !form.mobile.trim() ||
       !form.business_type ||
-      !form.pickup_address.trim()
+      !form.monthly_volume
     ) {
       setError("Please fill all required fields.");
       return;
@@ -45,11 +47,16 @@ function CommercialEnquiryForm() {
     }
 
     setLoading(true);
+    setWhatsappUrl("");
+    setSuccess(false);
     try {
-      await submitCommercialLead({ ...form, mobile: digits });
-      setForm(emptyForm);
-      setSuccess(true);
-      window.setTimeout(() => setSuccess(false), 6000);
+      const result = await submitCommercialLead({ ...form, mobile: digits });
+      if (result.ok) {
+        setForm(emptyForm);
+        setSuccess(true);
+      } else {
+        setWhatsappUrl(result.whatsappUrl);
+      }
     } catch {
       setError("Something went wrong. Please try again or call us directly.");
     } finally {
@@ -76,17 +83,9 @@ function CommercialEnquiryForm() {
               <span className="text-sm font-semibold text-slate-700 mb-1 block">Business Name *</span>
               <input
                 required
+                autoComplete="organization"
                 value={form.business_name}
                 onChange={(e) => update("business_name", e.target.value)}
-                className="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#0A3D91]/40"
-              />
-            </label>
-            <label className="block">
-              <span className="text-sm font-semibold text-slate-700 mb-1 block">Contact Person *</span>
-              <input
-                required
-                value={form.contact_person}
-                onChange={(e) => update("contact_person", e.target.value)}
                 className="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#0A3D91]/40"
               />
             </label>
@@ -95,17 +94,9 @@ function CommercialEnquiryForm() {
               <input
                 required
                 type="tel"
+                autoComplete="tel"
                 value={form.mobile}
                 onChange={(e) => update("mobile", e.target.value)}
-                className="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#0A3D91]/40"
-              />
-            </label>
-            <label className="block">
-              <span className="text-sm font-semibold text-slate-700 mb-1 block">Email Address</span>
-              <input
-                type="email"
-                value={form.email}
-                onChange={(e) => update("email", e.target.value)}
                 className="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#0A3D91]/40"
               />
             </label>
@@ -124,13 +115,15 @@ function CommercialEnquiryForm() {
               </select>
             </label>
             <label className="block">
-              <span className="text-sm font-semibold text-slate-700 mb-1 block">Monthly Laundry Volume</span>
+              <span className="text-sm font-semibold text-slate-700 mb-1 block">Approximate monthly volume *</span>
               <select
+                required
                 value={form.monthly_volume}
                 onChange={(e) => update("monthly_volume", e.target.value)}
                 className="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#0A3D91]/40 bg-white"
               >
                 <option value="">Select volume</option>
+                <option value="Not sure">Not sure yet</option>
                 {MONTHLY_VOLUMES.map((vol) => (
                   <option key={vol} value={vol}>{vol}</option>
                 ))}
@@ -138,50 +131,86 @@ function CommercialEnquiryForm() {
             </label>
           </div>
 
-          <label className="block">
-            <span className="text-sm font-semibold text-slate-700 mb-1 block">Pickup Address *</span>
-            <textarea
-              required
-              rows={3}
-              value={form.pickup_address}
-              onChange={(e) => update("pickup_address", e.target.value)}
-              className="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#0A3D91]/40 resize-y"
-            />
-          </label>
+          <details className="rounded-xl border border-slate-200 p-4">
+            <summary className="cursor-pointer text-sm font-semibold text-slate-700">
+              Add contact and pickup details (optional)
+            </summary>
+            <div className="mt-4 space-y-4">
+            <label className="block">
+              <span className="text-sm font-semibold text-slate-700 mb-1 block">Contact person</span>
+              <input
+                autoComplete="name"
+                value={form.contact_person}
+                onChange={(e) => update("contact_person", e.target.value)}
+                className="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#0A3D91]/40"
+              />
+            </label>
+            <label className="block">
+              <span className="text-sm font-semibold text-slate-700 mb-1 block">Email Address</span>
+              <input
+                type="email"
+                autoComplete="email"
+                value={form.email}
+                onChange={(e) => update("email", e.target.value)}
+                className="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#0A3D91]/40"
+              />
+            </label>
+              <label className="block">
+                <span className="text-sm font-semibold text-slate-700 mb-1 block">Pickup address</span>
+                <textarea
+                  rows={3}
+                  value={form.pickup_address}
+                  onChange={(e) => update("pickup_address", e.target.value)}
+                  className="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#0A3D91]/40 resize-y"
+                />
+              </label>
 
-          <label className="block">
-            <span className="text-sm font-semibold text-slate-700 mb-1 block">Requirement Details</span>
-            <textarea
-              rows={3}
-              value={form.requirement_details}
-              onChange={(e) => update("requirement_details", e.target.value)}
-              className="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#0A3D91]/40 resize-y"
-            />
-          </label>
+              <label className="block">
+                <span className="text-sm font-semibold text-slate-700 mb-1 block">Requirement Details</span>
+                <textarea
+                  rows={3}
+                  value={form.requirement_details}
+                  onChange={(e) => update("requirement_details", e.target.value)}
+                  className="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#0A3D91]/40 resize-y"
+                />
+              </label>
+
+            </div>
+          </details>
 
           {error && (
-            <p className="text-red-600 text-sm font-semibold bg-red-50 border border-red-200 rounded-xl px-4 py-3">
+            <p role="alert" className="text-red-600 text-sm font-semibold bg-red-50 border border-red-200 rounded-xl px-4 py-3">
               {error}
             </p>
           )}
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-[#0A3D91] text-white font-bold py-4 rounded-xl hover:bg-[#072d6b] transition disabled:opacity-60"
-          >
-            {loading ? "Submitting..." : "Request Commercial Quote"}
-          </button>
+          {whatsappUrl ? (
+            <div className="space-y-2" role="status">
+              <p className="text-sm text-slate-600">Your request is ready. Open WhatsApp and send the message to Cleenzo.</p>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="block w-full rounded-xl bg-[#0A3D91] py-4 text-center font-bold text-white hover:bg-[#072d6b]"
+              >
+                Continue on WhatsApp
+              </a>
+            </div>
+          ) : (
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full bg-[#0A3D91] text-white font-bold py-4 rounded-xl hover:bg-[#072d6b] transition disabled:opacity-60"
+            >
+              {loading ? "Submitting…" : "Request commercial quote"}
+            </button>
+          )}
+          {success && (
+            <p role="status" className="rounded-xl bg-emerald-50 p-4 text-sm font-semibold text-emerald-800">
+              Request received. The commercial team will call the number you provided.
+            </p>
+          )}
         </form>
-
-        {success && (
-          <div
-            role="status"
-            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-emerald-600 text-white font-semibold px-6 py-4 rounded-xl shadow-lg max-w-md text-center"
-          >
-            Thank you! Our commercial team will contact you shortly.
-          </div>
-        )}
       </div>
     </section>
   );

@@ -31,6 +31,8 @@ describe("pricingDeepLinks", () => {
       "womens",
       "household",
       "toy-cleaning",
+      "carpet-cleaning",
+      "sofa-cleaning",
     ]);
   });
 
