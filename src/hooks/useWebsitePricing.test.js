@@ -47,6 +47,23 @@ describe("useWebsitePricing", () => {
     };
   }
 
+  it("uses published rates without requesting the retired production endpoint", async () => {
+    const previous = process.env.REACT_APP_WEBSITE_PRICING_SOURCE;
+    process.env.REACT_APP_WEBSITE_PRICING_SOURCE = "published";
+    try {
+      await act(async () => root.render(<Rate />));
+      act(() => {
+        window.dispatchEvent(new Event("focus"));
+        jest.advanceTimersByTime(120000);
+      });
+      expect(container.textContent).toMatch(/^\d/);
+      expect(fetch).not.toHaveBeenCalled();
+    } finally {
+      if (previous === undefined) delete process.env.REACT_APP_WEBSITE_PRICING_SOURCE;
+      else process.env.REACT_APP_WEBSITE_PRICING_SOURCE = previous;
+    }
+  });
+
   it("refreshes an open page after a catalog price changes", async () => {
     fetch.mockResolvedValueOnce(responseAt(99)).mockResolvedValueOnce(responseAt(120));
 

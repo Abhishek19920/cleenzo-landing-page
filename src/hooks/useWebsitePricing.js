@@ -40,7 +40,9 @@ export function useWebsitePricing() {
   const [state, setState] = useState({ pricing: PUBLISHED_PRICING, loading: true });
 
   useEffect(() => {
-    const base = getPublicApiBase();
+    const base = process.env.REACT_APP_WEBSITE_PRICING_SOURCE === "published"
+      ? null
+      : getPublicApiBase();
     if (!base) {
       setState({ pricing: PUBLISHED_PRICING, loading: false });
       return undefined;

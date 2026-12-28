@@ -166,7 +166,8 @@ export default function OrderTrackingPage() {
           <button
             type="submit"
             disabled={loading}
-            className="block min-h-12 w-full rounded-xl bg-[#0a3d91] px-4 py-3 text-base font-bold text-white shadow-sm hover:bg-[#002b5b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cleenzo disabled:opacity-80"
+            style={{ backgroundColor: "#0a3d91", color: "#fff" }}
+            className="block min-h-12 w-full rounded-xl px-4 py-3 text-base font-bold shadow-sm hover:brightness-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cleenzo disabled:opacity-80"
           >
             {loading ? "Checking…" : "View Order"}
           </button>
