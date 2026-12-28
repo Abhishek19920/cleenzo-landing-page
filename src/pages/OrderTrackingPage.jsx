@@ -166,9 +166,9 @@ export default function OrderTrackingPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-cleenzo-blue px-4 py-2.5 text-sm font-semibold text-white hover:bg-cleenzo-deep disabled:opacity-60"
+            className="block min-h-12 w-full rounded-xl bg-[#0a3d91] px-4 py-3 text-base font-bold text-white shadow-sm hover:bg-[#002b5b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cleenzo disabled:opacity-80"
           >
-            View order
+            {loading ? "Checking…" : "View Order"}
           </button>
         </form>
       ) : null}
