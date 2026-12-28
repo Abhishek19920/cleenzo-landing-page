@@ -145,6 +145,7 @@ jobs:
 
           rsync \
             -avz \
+            --exclude=/downloads/ \
             --delete \
             -e "ssh ${SSH_OPTS}" \
             build/ \
