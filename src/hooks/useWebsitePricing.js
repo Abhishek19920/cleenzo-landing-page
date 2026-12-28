@@ -5,16 +5,16 @@ import { GHAZIABAD_PRICING } from "../data/ghaziabadPricing";
 import { SERVICE_PAGES } from "../data/servicePages";
 
 const HOME_RATES = {
-  "carpet-cleaning": { category: "carpet", rates: SERVICE_PAGES["/carpet-cleaning"].rates },
-  "sofa-cleaning": { category: "sofa", rates: SERVICE_PAGES["/sofa-cleaning"].rates },
+  "carpet-cleaning": { rates: SERVICE_PAGES["/carpet-cleaning"].rates },
+  "sofa-cleaning": { rates: SERVICE_PAGES["/sofa-cleaning"].rates },
 };
 
 function withHomeRates(pricing) {
   const items = { ...pricing.items };
-  for (const [serviceId, { category, rates }] of Object.entries(HOME_RATES)) {
+  for (const [serviceId, { rates }] of Object.entries(HOME_RATES)) {
     const sections = items[serviceId];
     if (!Object.values(sections ?? {}).some((rows) => rows.length)) {
-      items[serviceId] = { [category]: rates.rows };
+      items[serviceId] = GHAZIABAD_PRICING.items[serviceId] ?? {};
       continue;
     }
     const byCode = new Map(rates.rows.map(({ sku, size, unit }) => [sku, { size, unit }]));
@@ -24,7 +24,8 @@ function withHomeRates(pricing) {
         rows.map((item) => {
           const details = byCode.get(item.code?.toUpperCase());
           const unit = item.unit ?? item.name.match(/\(per ([^)]+)\)/i)?.[1];
-          return { ...details, ...item, unit: unit ? `Per ${unit.replace(/^per /i, "")}` : details?.unit };
+          const name = item.name.replace(/\s*\(per [^)]+\)$/i, "");
+          return { ...details, ...item, name, unit: unit ? `Per ${unit.replace(/^per /i, "")}` : details?.unit };
         }),
       ]),
     );
@@ -57,7 +58,10 @@ export function useWebsitePricing() {
       controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 10_000);
       try {
-        const response = await fetch(`${base}/public/website/pricing`, {
+        const url = process.env.REACT_APP_WEBSITE_PRICING_SOURCE === "snapshot"
+          ? "/website-pricing.json"
+          : `${base}/public/website/pricing`;
+        const response = await fetch(url, {
           headers: { Accept: "application/json" },
           cache: "no-store",
           signal: controller.signal,

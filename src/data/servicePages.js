@@ -496,9 +496,9 @@ export const SERVICE_PAGES = {
       serviceId: "sofa-cleaning",
       note: "Seats and cushions are priced separately. A center table is charged per table.",
       rows: [
-        { sku: "SOF-001", name: "Sofa Seat Cleaning", size: "One seat", unit: "Per seat", price: 270 },
-        { sku: "SOF-002", name: "Sofa Cushion Cleaning", size: "One cushion", unit: "Per cushion", price: 40 },
-        { sku: "SOF-003", name: "Center Table Cleaning", size: "One table", unit: "Per table", price: 150 },
+        { sku: "SOF-001", name: "Sofa Seat Cleaning", size: "One seat", unit: "Per seat" },
+        { sku: "SOF-002", name: "Sofa Cushion Cleaning", size: "One cushion", unit: "Per cushion" },
+        { sku: "SOF-003", name: "Center Table Cleaning", size: "One table", unit: "Per table" },
       ],
     },
     faqs: [
@@ -605,14 +605,10 @@ export const SERVICE_PAGES = {
     rates: {
       title: "Carpet cleaning rates",
       serviceId: "carpet-cleaning",
-      note: "Small through oversized carpets are priced per piece. Custom size, above 250 sq. ft., is priced per square foot.",
+      note: "Multiply the carpet length by its width in feet. We confirm the area and cleaning type before work begins.",
       rows: [
-        { sku: "CAR-001", name: "Small", size: "15–30 sq. ft.", unit: "Per piece", price: 399 },
-        { sku: "CAR-002", name: "Medium", size: "31–60 sq. ft.", unit: "Per piece", price: 549 },
-        { sku: "CAR-003", name: "Large", size: "61–100 sq. ft.", unit: "Per piece", price: 799 },
-        { sku: "CAR-004", name: "Extra Large", size: "101–150 sq. ft.", unit: "Per piece", price: 999 },
-        { sku: "CAR-005", name: "Oversized", size: "151–250 sq. ft.", unit: "Per piece", price: 1299 },
-        { sku: "CAR-006", name: "Custom Size", size: "Above 250 sq. ft.", unit: "Per sq. ft.", price: 8 },
+        { sku: "CAR-NORMAL", size: "Measured area", unit: "Per sq. ft." },
+        { sku: "CAR-HEAVY", size: "Measured area", unit: "Per sq. ft." },
       ],
     },
     faqs: [

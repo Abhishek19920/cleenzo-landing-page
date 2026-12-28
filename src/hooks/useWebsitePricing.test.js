@@ -64,6 +64,22 @@ describe("useWebsitePricing", () => {
     }
   });
 
+  it("reads the same-origin ERP snapshot and refreshes after a price edit", async () => {
+    const previous = process.env.REACT_APP_WEBSITE_PRICING_SOURCE;
+    process.env.REACT_APP_WEBSITE_PRICING_SOURCE = "snapshot";
+    try {
+      fetch.mockResolvedValueOnce(responseAt(99)).mockResolvedValueOnce(responseAt(101));
+      await act(async () => root.render(<Rate />));
+      expect(fetch).toHaveBeenCalledWith("/website-pricing.json", expect.objectContaining({ cache: "no-store" }));
+      expect(container.textContent).toBe("99");
+      await act(async () => jest.advanceTimersByTime(60000));
+      expect(container.textContent).toBe("101");
+    } finally {
+      if (previous === undefined) delete process.env.REACT_APP_WEBSITE_PRICING_SOURCE;
+      else process.env.REACT_APP_WEBSITE_PRICING_SOURCE = previous;
+    }
+  });
+
   it("refreshes an open page after a catalog price changes", async () => {
     fetch.mockResolvedValueOnce(responseAt(99)).mockResolvedValueOnce(responseAt(120));
 

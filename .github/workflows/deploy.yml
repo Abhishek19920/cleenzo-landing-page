@@ -146,6 +146,7 @@ jobs:
           rsync \
             -avz \
             --exclude=/downloads/ \
+            --exclude=/website-pricing.json \
             --delete \
             -e "ssh ${SSH_OPTS}" \
             build/ \

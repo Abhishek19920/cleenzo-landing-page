@@ -47,6 +47,7 @@ function priceRows(items) {
 }
 
 function listedPrice({ price, maxPrice }) {
+  if (price === 0 && !maxPrice) return "Quote after inspection";
   return maxPrice > price ? `${formatInr(price)}–${formatInr(maxPrice)}` : formatInr(price);
 }
 
