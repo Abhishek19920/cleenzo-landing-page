@@ -2298,27 +2298,27 @@ export const GHAZIABAD_PRICING = {
     "dry-clean": [
       {
         "name": "Alteration Fitting Pant",
-        "price": 250
+        "price": 149
       },
       {
         "name": "Alteration Length",
-        "price": 150
+        "price": 99
       },
       {
         "name": "Button Stiching",
-        "price": 50
+        "price": 29
       },
       {
         "name": "Darning Large",
-        "price": 800
+        "price": 499
       },
       {
         "name": "Darning Medium",
-        "price": 450
+        "price": 299
       },
       {
         "name": "Darning Small",
-        "price": 200
+        "price": 149
       },
       {
         "name": "Polish",
